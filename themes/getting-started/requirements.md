@@ -13,7 +13,7 @@ The tools listed below are **recommended** for theme development. A PrestaShop t
 
 | Tool | Status | Purpose |
 |------|--------|---------|
-| **Node.js 20.x + npm 8+** | Recommended | Dependency management, asset compilation, task running, and linting |
+| **Node.js 24 or later + npm** (20.x before Hummingbird 2.1.1) | Recommended | Dependency management, asset compilation, task running, and linting |
 | **Git** | Recommended | Version control, cloning Hummingbird |
 | **Docker + Docker Compose** | Optional | Run a full PrestaShop environment without a local PHP/MySQL stack |
 
@@ -32,7 +32,7 @@ Hummingbird includes a **.nvmrc** file. If you use nvm, run `nvm use` in the the
 **Verify your installation:**
 
 ```bash
-node -v   # Should output v20.x
+node -v   # Should output v24.x or later
 ```
 
 ### Git

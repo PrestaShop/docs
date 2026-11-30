@@ -6,7 +6,7 @@ weight: 4
 # Development workflow
 
 {{% notice info %}}
-You need **Node.js 20.x** and **npm** to build Hummingbird. For the full list of tools, see [Requirements]({{< relref "/9/themes/getting-started/requirements" >}}). For setting up a local PrestaShop instance, see [Environment setup]({{< relref "/9/themes/getting-started/environment-setup" >}}).
+You need **Node.js 24 or later** (20.x before Hummingbird 2.1.1) and **npm** to build Hummingbird. For the full list of tools, see [Requirements]({{< relref "/9/themes/getting-started/requirements" >}}). For setting up a local PrestaShop instance, see [Environment setup]({{< relref "/9/themes/getting-started/environment-setup" >}}).
 {{% /notice %}}
 
 ## Script commands
