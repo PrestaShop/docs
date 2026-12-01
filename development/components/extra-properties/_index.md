@@ -15,10 +15,6 @@ Typical use cases:
 - An ERP integration needs a per-store note on combinations, readable and writable through the Admin API.
 - A merchant needs an internal reference on customers, created from the Back Office without any code.
 
-{{% notice info %}}
-The extra properties code is marked as `@experimental` in PrestaShop 9.2. This leaves room for a backward compatibility break if there is absolutely no other option. See [Changes in PrestaShop 9.2.x]({{< relref "/9/modules/core-updates/9.2.md" >}}).
-{{% /notice %}}
-
 A definition can be owned by a module, registered from its `install()` method, or by the core, created by a merchant from the Back Office:
 
 - [Register extra properties from a module]({{< relref "/9/development/components/extra-properties/register-from-module" >}})
