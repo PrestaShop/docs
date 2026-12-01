@@ -18,7 +18,7 @@ jobs:
     strategy:
       matrix:
         include:
-          - ps_branch: 9.1.x
+          - ps_branch: 9.2.x
             doc_branch: 9.x
 
     steps:
@@ -31,7 +31,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # Checkout PrestaShop
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         name: Checkout PrestaShop repository
         with:
           repository: PrestaShop/PrestaShop
@@ -49,13 +49,13 @@ jobs:
         uses: ./.github/actions/setup-env-export-logs
         with:
           DOCKER_PREFIX: docs
-          ARTIFACT_NAME: setup-symfony-console-${{ matrix.app-id }}
+          ARTIFACT_NAME: setup-env-${{ matrix.ps_branch }}
           ENABLE_SSL: 'true'
           INSTALL_AUTO: 'true'
         if: failure()
 
       # Checkout Docs
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         name: Checkout Docs
         with:
           path: ${{ github.workspace }}/var/docs
