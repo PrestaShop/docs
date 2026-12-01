@@ -40,7 +40,7 @@ meta:
   compatibility:
     from: 9.1.0
     to: ~9.1.0
-    framework: bootstrap-v5.3.3  # Informational, not parsed by PrestaShop
+    framework: bootstrap-v5.3.3  # Read by modules to adapt their markup, keep it accurate
 ```
 
 ## Build the theme
