@@ -414,6 +414,41 @@ simple names, such as `{$products}`, and to prefix it with your module's
 name, or even your own name or initials, such as:
 `{$henryb_mymodule_products}`.
 
+## Adapting to the theme's CSS framework
+
+{{< minver v="9.1.5" title="true" >}}
+
+Front office markup often depends on the CSS framework of the active theme: Hummingbird uses Bootstrap 5.3, while older themes use Bootstrap 4. To find out which framework the active theme uses, call `isCompatibleWithFramework()` on the theme object:
+
+```php
+$theme = $this->context->shop->theme;
+
+if ($theme->isCompatibleWithFramework('bootstrap', '^5.0')) {
+    // The active theme uses Bootstrap 5
+}
+```
+
+The method reads the `meta.compatibility.framework` key of the theme's `config/theme.yml` file, for example `bootstrap-v5.3.3`. It extracts the version that follows the framework name and checks it against a [Composer version constraint](https://getcomposer.org/doc/articles/versions.md#writing-version-constraints), such as `^5.0`, `~5.3` or `>=4.0`. It returns `false` when the theme does not declare a framework, or declares a different one.
+
+For example, you can ship one template per framework and pick the right one at render time:
+
+```php
+public function hookDisplayHome($params)
+{
+    $template = $this->context->shop->theme->isCompatibleWithFramework('bootstrap', '^5.0')
+        ? 'module:mymodule/views/templates/hook/home.tpl'
+        : 'module:mymodule/views/templates/hook/home-bs4.tpl';
+
+    return $this->fetch($template);
+}
+```
+
+{{% notice warning %}}
+`isCompatibleWithFramework()` is available since PrestaShop 9.1.5. If your module supports earlier versions, check that the method exists before calling it, with `method_exists($theme, 'isCompatibleWithFramework')`.
+{{% /notice %}}
+
+The result is only as accurate as the `framework` value declared by the theme. See [Theme structure]({{< relref "/9/themes/concepts/theme-structure#compatibility-and-layouts" >}}) for how themes declare it.
+
 ## List of Smarty variables
 
 You can find [a complete list of variables available in Smarty Templates on this page]({{< relref "/9/themes/reference/template-variables" >}}).

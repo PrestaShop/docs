@@ -74,8 +74,10 @@ meta:
 ```
 
 {{% notice info %}}
-The `to` and `framework` fields are currently not enforced by PrestaShop. They serve as metadata indicating the version range and framework your theme has been tested with.
+The `to` field is currently not enforced by PrestaShop. It serves as metadata indicating the version range your theme has been tested with.
 {{% /notice %}}
+
+The `framework` field uses the `<name>-<version>` format, for example `bootstrap-v5.3.3`. Since PrestaShop 9.1.5, modules can read it with `isCompatibleWithFramework()` to adapt their markup to your theme, so you should keep it accurate. See [Adapting to the theme's CSS framework]({{< relref "/9/modules/creation/displaying-content-in-front-office#adapting-to-the-themes-css-framework" >}}).
 
 Layouts are parsed automatically from `/templates/layouts/`. The `available_layouts` key provides user-friendly names for the Back Office layout selector.
 

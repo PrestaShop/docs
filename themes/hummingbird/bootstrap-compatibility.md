@@ -27,11 +27,15 @@ For a full list of changes between Bootstrap 4 and 5, see the [Bootstrap migrati
 
 For installation and usage instructions, see the [package documentation](https://www.npmjs.com/package/bootstrap-compatibility-layer).
 
-To load the compatibility layer from a module, use the `actionFrontControllerSetMedia` hook:
+To load the compatibility layer from a module, use the `actionFrontControllerSetMedia` hook. The layer is only needed when the active theme uses Bootstrap 5, so check the theme's framework first with `isCompatibleWithFramework()` ({{< minver v="9.1.5" >}}). See [Adapting to the theme's CSS framework]({{< relref "/9/modules/creation/displaying-content-in-front-office#adapting-to-the-themes-css-framework" >}}) for details and support of earlier versions.
 
 ```php
 public function hookActionFrontControllerSetMedia()
 {
+    if (!$this->context->shop->theme->isCompatibleWithFramework('bootstrap', '^5.0')) {
+        return;
+    }
+
     $this->context->controller->addCss(
         'https://unpkg.com/bootstrap-compatibility-layer@1/dist/bootstrap-compatibility-layer.min.css'
     );
