@@ -135,7 +135,7 @@ PrestaShop uses `Composer` to manage its packages. Install it [here][composer].
 ### NodeJS
 
 PrestaShop uses `NPM` to manage frontend dependencies and [`Webpack`][webpack] to compile them into static assets. 
-You only need `NodeJS 20.x` ([you can get it here][nodejs]), and `NPM` will take care of it all.
+You only need `NodeJS 26.x` (`20.x` before PrestaShop 9.2.2, [you can get it here][nodejs]), and `NPM` will take care of it all.
 
 #### NVM
 

@@ -15,7 +15,8 @@ Here is a list of compatibility:
 
 | PrestaShop Versions | NodeJS Versions | NPM Versions |
 |---------------------|-----------------|--------------|
-| 9.x                 | 20.x            | 8.x          |
+| 9.2.2 and later     | 26.x            | 11.x         |
+| 9.0.0 to 9.2.1      | 20.x            | 8.x          |
 
 If you can not manage to compile assets, you may be using an older version of PrestaShop. We strongly recommend you to install a package such as ['n'](https://www.npmjs.com/package/n?activeTab=versions) or [nvm](https://github.com/nvm-sh/nvm) to try with an older version of NodeJS.
 
