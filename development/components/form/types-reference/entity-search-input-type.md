@@ -13,10 +13,10 @@ This form type is used for an OneToMany (or ManyToMany) association, it allows t
 
 | Option       | Type   | Default value                     | Description                                                                               |
 | :----------- | :----- | :-------------------------------- | :---------------------------------------------------------------------------------------- |
-| min_length | integer | 3 | Minimum number of characters required before triggering the search.
-| remote_url | string | none | Overrides the default search endpoint with a custom URL.
+| min_length | integer | 2 | Minimum number of characters required before triggering the search.
+| remote_url | string | null | URL of the search endpoint. `__QUERY__` in the URL is replaced by the search phrase.
 | filtered_identities | array | [] | List of entity IDs that must be excluded from the search results.
-| limit | integer | 1 | The number of items to display.
+| limit | integer | 0 | Maximum number of entities that can be selected, `0` for no limit.
 
 ## Required Javascript components
 
@@ -25,6 +25,8 @@ This form type is used for an OneToMany (or ManyToMany) association, it allows t
 | EntitySearchInput | Handles the search input, AJAX calls, and product selection logic. |
 
 {{% notice note %}}
+`EntitySearchInput` is built with the container of the field, so it cannot be loaded with `window.prestashop.component.initComponents()`. Instantiate it as shown in the code example below.
+
 Learn more about [JavaScript components and how to use them]({{<relref "/9/development/components/global-components">}})
 {{% /notice %}}
 
