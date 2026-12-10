@@ -63,7 +63,7 @@ PrestaShop's `FrontController` provides `registerStylesheet()` and `registerJava
 Register per-page assets under the `assets` key. Page identifiers match the `php_self` property of each controller. Use `server: remote` for CDN or external URLs.
 
 {{% notice note %}}
-In `theme.yml`, the loading attribute key is `attribute` (singular), while the PHP API uses `attributes` (plural).
+In `theme.yml`, the loading attribute key is `attributes` (plural), as in the PHP API. A singular `attribute` key is ignored.
 {{% /notice %}}
 
 ```yaml
@@ -91,7 +91,7 @@ assets:
       - id: product-custom-lib
         path: assets/js/product.js
         priority: 200
-        attribute: async
+        attributes: async
 ```
 
 ## Registering in modules
