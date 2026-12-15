@@ -16,12 +16,19 @@ These UI tests simulate the behavior of a real user.
 
 ## Using UI tests to verify a PRs (Pull Requests)
 
-Anyone can run the UI tests against a PR made on the Core repository using [this tool](https://github.com/PrestaShop/ga.tests.ui.pr/).
+Anyone can run the UI tests against a PR made on the Core repository. The **UI tests campaigns** workflow is part of the Core repository itself: you launch it from your own fork of PrestaShop, and it runs with the GitHub runners of your account.
 
-As explained in the README of the tool, you need to first fork it then launch test campaigns by inputing the needed informations (PR number, target branch ...).  
-As we support MySQL and MariaDB in our UI tests, you have to launch 2 campaigns: the first one by selecting "mysql" in the database field, the second one by selecting "mariadb".
+To test your own PR:
 
-The UI tests do evolve in time as new tests are added and existing tests are refactored and updated: please regularly update your forks or you might be running an outdated version of the tests against a PR.
+1. On your fork, open the **Actions** tab and select the **UI tests campaigns** workflow
+2. Click on **Run workflow** and select the branch of your PR in **Use workflow from**
+3. Select the database and click on **Run workflow**
+
+The workflow tests your branch merged into the target branch of your PR. You can also test the PR of someone else from your fork, by filling its number in **Pull request to test**, or launch the workflow from the command line: the [README of the UI tests](https://github.com/PrestaShop/PrestaShop/blob/develop/tests/UI/README.md#how-to-run-the-campaigns-on-github) describes every use case.
+
+As we support MySQL and MariaDB in our UI tests, you have to launch 2 runs: the first one by selecting "mysql" in the database field, the second one by selecting "mariadb". PRs targeting the `8.2.x` branch are tested with MySQL only.
+
+Keep the `develop` branch of your fork up to date (**Sync fork** button): the workflow is not listed on your fork otherwise.
 
 UI tests will not inform you whether the change in your PR is valid but they will reassure you that your PR did not break one of the features that are being verified by them. So your PR, to the best of our knowledge, and limited by the tests scope, do not introduce an unwanted side-effect that breaks an existing behavior.
 
@@ -31,7 +38,7 @@ After running the tests, please post the link to your job run in your PR to give
 
 The link will look like this:
 ```
-https://github.com/.../ga.tests.ui.pr/actions/runs/...
+https://github.com/<your account>/PrestaShop/actions/runs/...
 ```
 
 ### What happens if some of the tests fail?
@@ -50,7 +57,7 @@ If you think some UI tests are failing on your PR and this is not due to your co
 
 UI tests are code, and just like code they sometimes fail. Most common failures for UI tests are timeouts, when the piloted browser has been waiting for a `<div>` to be displayed and it does not, simply because the software is too slow. These are random issues.
 
-In that case, you can simply relaunch the failing tests and check if, on the second run, they do fail too.
+The workflow runs the failing campaigns again by itself, a few times. If they are still failing, you can relaunch them and check if they do fail again.
 
 3. Your PR does introduce an unwanted side-effect and break an existing behavior
 
