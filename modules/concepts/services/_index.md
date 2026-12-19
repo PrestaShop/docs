@@ -13,9 +13,9 @@ weight: 8
 
 In the back office, and in pages already migrated to Symfony, you get the full container: `router`, `translator`
 and anything you declared in `config/services.yml` are available. A front office page still runs a legacy
-controller, and there `$this->get()` resolves against the light front container instead. It holds Doctrine and
-the services declared in `<PS_ROOT_DIR>/config/services/front/`, and nothing else: asking it for `router` or
-`translator` raises a `ServiceNotFoundException`, `$this->getTwig()` returns `null`, and
+controller, and there `$this->get()` resolves against the light front container instead. It holds Doctrine, the
+Symfony validator and the services declared in `<PS_ROOT_DIR>/config/services/front/`, and nothing else: asking it
+for `router` or `translator` raises a `ServiceNotFoundException`, `$this->getTwig()` returns `null`, and
 `SymfonyContainer::getInstance()` is `null` there too.
 
 A service you want to call from a front office hook has to be declared in your module's `config/front/` folder.
@@ -448,12 +448,12 @@ Explore more configuration features in [the official Symfony documentation](http
 ## Services in Legacy environment
 {{< minver v="1.7.6" title="true" >}}
 
-Being able to declare services for Symfony environment is a nice feature when you use modern controllers, however when
-you are on front office or in a legacy page in the back office (meaning a page that has not been migrated yet with Symfony)
-you can't access the Symfony container or your services.
+Being able to declare services for the Symfony environment is a nice feature when you use modern controllers. However, legacy
+front office controllers (pages that are not handled by Symfony) can't access the Symfony container, so the services you
+declare in `config/` are not available there.
 
 Since the version **1.7.6** you can now define your services and access them in the legacy environment. We manage a light
-container for this environment (`PrestaShop\PrestaShop\Adapter\ContainerBuilder`) which is accessible from legacy containers.
+container for this environment (`PrestaShop\PrestaShop\Adapter\ContainerBuilder`) which is accessible from legacy controllers.
 
 To define your services you need to follow the same principle as Symfony services, but this time you need to place your definition
 files in sub folders:
@@ -509,7 +509,7 @@ class yourmodule {
     public function getContent()
     {
         ...
-        // The controller here is the ADMIN one so only admin services are accessible
+        // The controller here is an ADMIN one, so services from config/ and config/admin/ are accessible
         $yourService = $this->get('your_company.your_module.admin.your_service');
         ...
     }
@@ -526,21 +526,35 @@ class yourmodule {
 
 ### Environments
 
-Keep in mind that the legacy container is a light version of the full Symfony container so you won't have access to all the
-Symfony components. But you will be able to use the **Doctrine** service as well as a few core services from PrestaShop.
+PrestaShop builds several service containers. Each container loads the service files of specific folders of your module,
+so a service is only available in the containers that load its folder:
 
-For more details about available services you can check in `<PS_ROOT_DIR>/config/services/` folder which services are available
-in admin or front. Be careful and always keep in mind in which context/environment you are calling your service.
+| Module folder        | Back office container | Admin API container | Front office Symfony container (experimental) | Front office legacy container | Webservice container |
+| -------------------- | :-------------------: | :-----------------: | :-------------------------------------------: | :---------------------------: | :------------------: |
+| `config/`            |          Yes          |         Yes         |                     Yes                       |              No               |          No          |
+| `config/admin/`      |          Yes          |         Yes         |          Yes (enabled modules only)           |              No               |          No          |
+| `config/front/`      |          No           |         No          |                     Yes                       |              Yes              |          No          |
+| `config/webservice/` |          No           |         No          |                      No                       |              No               |         Yes          |
 
-Here is a quick summary so that you know where you should define your services:
+- Back office pages, including legacy admin controllers and module admin controllers, use the back office container.
+  The console uses it too, by default (`--app-id=admin`).
+- The Admin API (`admin-api/index.php`) uses the Admin API container.
+- Front office pages use the front office legacy container: legacy front controllers, module front controllers, and the
+  hooks and module methods called during those requests.
+- The webservice (`webservice/dispatcher.php`) uses the webservice container.
+- The front office Symfony container belongs to the experimental front office kernel (`FrontKernel`). Front office requests
+  only use it when the `PS_FF_FRONT_CONTAINER_V2` environment variable is enabled. The console uses it with `--app-id=front`.
 
-| Definition folder       | Symfony Container | Front Legacy Container | Admin Legacy Container | Webservice Container | Available services                                                         |
-| ----------------------- | :---------------: | :--------------------: | :--------------------: | :------------------: | -------------------------------------------------------------------------- |
-| `config/`               |        Yes        |           No           |           No           |          No          | All Symfony components and `PrestaShopBundle` services                     |
-| `config/admin/`         |        Yes        |           No           |           Yes          |          No          | Doctrine, services defined in `<PS_ROOT_DIR>/config/services/admin` folder |
-| `config/front/`         |        Yes        |           Yes          |           No           |          No          | Doctrine, services defined in `<PS_ROOT_DIR>/config/services/front` folder |
-| `config/webservice/`    |        Yes        |           No           |           No           |          Yes         | Doctrine, services defined in `<PS_ROOT_DIR>/config/webservice/front` folder |
+Always check which container is active where you call `$this->get()`.
 
+The front office legacy container and the webservice container are light containers built by
+`PrestaShop\PrestaShop\Adapter\ContainerBuilder`. They do not contain the full Symfony framework: only Doctrine, the Symfony
+validator, and the core services defined in `<PS_ROOT_DIR>/config/services/front/` and
+`<PS_ROOT_DIR>/config/services/webservice/` respectively. Both import `<PS_ROOT_DIR>/config/services/common.yml`.
+
+Service files are loaded for every installed module, even when it is disabled, except the `config/admin/` files in the
+front office Symfony container, which are loaded for enabled modules only.
+The file priority described in [Service configuration files](#service-configuration-files) applies in each folder.
 
 ### Define a service on both front and admin
 
