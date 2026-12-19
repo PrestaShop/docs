@@ -109,7 +109,7 @@ final class CategoryFilterFormFactory implements GridFilterFormFactoryInterface
     prestashop.core.grid.filter.category_form_factory:
         class: 'PrestaShop\PrestaShop\Core\Grid\Filter\CategoryFilterFormFactory'
         arguments:
-            - '@prestashop.core.grid.filter.form_factory'
+            - '@PrestaShop\PrestaShop\Core\Grid\Filter\GridFilterFormFactory'
             - '@router'
             - '@request_stack'
 
@@ -133,7 +133,7 @@ If you just need to change the form action PrestaShop provides a `FilterFormFact
     prestashop.core.grid.filter.credit_slip_form_factory:
         class: 'PrestaShop\PrestaShop\Core\Grid\Filter\FilterFormFactoryFormActionDecorator'
         arguments:
-            - '@prestashop.core.grid.filter.form_factory'
+            - '@PrestaShop\PrestaShop\Core\Grid\Filter\GridFilterFormFactory'
             - '@router'
             - 'admin_credit_slips_search' # You just need to specify your search route
 

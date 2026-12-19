@@ -147,7 +147,7 @@ services:
         autowire: true
         public: true
         arguments:
-            $formBuilderModifier: '@form.form_builder_modifier'
+            $formBuilderModifier: '@PrestaShopBundle\Form\FormBuilderModifier'
 ```
 
 `src/Form/Modifier/ProductFormModifier.php`:
@@ -375,7 +375,7 @@ services:
         autowire: true
         public: true
         arguments:
-            $formBuilderModifier: '@form.form_builder_modifier'
+            $formBuilderModifier: '@PrestaShopBundle\Form\FormBuilderModifier'
 ```
 
 `src/Form/Modifier/ProductFormModifier.php`:
