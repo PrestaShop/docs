@@ -98,7 +98,7 @@ Finally, register your Grid definition factory as a service.
 ```yaml
 prestashop.core.grid.definition.factory.product_grid_definition_factory:
     class: 'PrestaShop\PrestaShop\Core\Grid\Definition\Factory\ProductGridDefinitionFactory'
-    parent: 'prestashop.core.grid.definition.factory.abstract_grid_definition'
+    parent: 'PrestaShop\PrestaShop\Core\Grid\Definition\Factory\AbstractGridDefinitionFactory'
     public: true
 ```
 
@@ -349,7 +349,7 @@ prestashop.core.grid.product_grid_factory:
     arguments:
         - '@prestashop.core.grid.definition.factory.product_grid_definition_factory' # our definition factory
         - '@prestashop.core.grid.data.factory.product_data_factory'              # our data factory
-        - '@prestashop.core.grid.filter.form_factory'                            # core service needed by grid factory
+        - '@PrestaShop\PrestaShop\Core\Grid\Filter\GridFilterFormFactory'        # core service needed by grid factory
         - '@prestashop.core.hook.dispatcher'                                     # core service needed by grid factory
 ```
 And we are done!
@@ -431,7 +431,7 @@ prestashop.core.grid.product_grid_factory:
     arguments:
         - '@prestashop.core.grid.definition.factory.product_grid_definition_factory'
         - '@my.namespace.grid.data_provider.product_grid_data_factory_decorator' # our decorator service
-        - '@prestashop.core.grid.filter.form_factory'
+        - '@PrestaShop\PrestaShop\Core\Grid\Filter\GridFilterFormFactory'
         - '@prestashop.core.hook.dispatcher'
 ```
 
