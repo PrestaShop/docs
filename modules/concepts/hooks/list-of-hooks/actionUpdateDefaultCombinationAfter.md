@@ -4,7 +4,7 @@ hidden: true
 hookTitle: 'React after a product default combination is updated'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/Adapter/Product/Combination/Update/DefaultCombinationUpdater.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/Adapter/Product/Combination/Update/DefaultCombinationUpdater.php'
         file: src/Adapter/Product/Combination/Update/DefaultCombinationUpdater.php
 locations:
     - 'back office'

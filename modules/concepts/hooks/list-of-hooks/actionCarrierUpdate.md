@@ -4,13 +4,13 @@ hidden: true
 hookTitle: 'Carrier Update'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/controllers/admin/AdminCarrierWizardController.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/controllers/admin/AdminCarrierWizardController.php'
         file: controllers/admin/AdminCarrierWizardController.php
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/controllers/admin/AdminCarriersController.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/controllers/admin/AdminCarriersController.php'
         file: controllers/admin/AdminCarriersController.php
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/Adapter/Carrier/CommandHandler/EditCarrierHandler.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/Adapter/Carrier/CommandHandler/EditCarrierHandler.php'
         file: src/Adapter/Carrier/CommandHandler/EditCarrierHandler.php
 locations:
     - 'back office'

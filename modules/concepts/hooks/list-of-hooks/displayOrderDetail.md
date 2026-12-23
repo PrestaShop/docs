@@ -4,10 +4,10 @@ hidden: true
 hookTitle: 'Order detail'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/controllers/front/GuestTrackingController.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/controllers/front/GuestTrackingController.php'
         file: controllers/front/GuestTrackingController.php
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/controllers/front/OrderDetailController.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/controllers/front/OrderDetailController.php'
         file: controllers/front/OrderDetailController.php
     -
       theme: hummingbird

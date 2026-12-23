@@ -4,7 +4,7 @@ hidden: true
 hookTitle: 'Triggers before product is added to cart'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/Cart.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/Cart.php'
         file: classes/Cart.php
 locations:
     - 'front office'

@@ -7,7 +7,7 @@ title: ZoneChoiceType
 Class is responsible for providing configurable zone choices with -- symbol in front of array
 
 - Namespace: PrestaShopBundle\Form\Admin\Type
-- Reference: [ZoneChoiceType](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/PrestaShopBundle/Form/Admin/Type/ZoneChoiceType.php)
+- Reference: [ZoneChoiceType](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Form/Admin/Type/ZoneChoiceType.php)
 
 ## Type options
 

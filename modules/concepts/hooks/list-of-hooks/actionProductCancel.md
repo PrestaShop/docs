@@ -4,16 +4,16 @@ hidden: true
 hookTitle: 'Product cancelled'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/Adapter/Order/CommandHandler/CancelOrderProductHandler.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/Adapter/Order/CommandHandler/CancelOrderProductHandler.php'
         file: src/Adapter/Order/CommandHandler/CancelOrderProductHandler.php
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/Adapter/Order/CommandHandler/IssuePartialRefundHandler.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/Adapter/Order/CommandHandler/IssuePartialRefundHandler.php'
         file: src/Adapter/Order/CommandHandler/IssuePartialRefundHandler.php
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/Adapter/Order/CommandHandler/IssueReturnProductHandler.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/Adapter/Order/CommandHandler/IssueReturnProductHandler.php'
         file: src/Adapter/Order/CommandHandler/IssueReturnProductHandler.php
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/Adapter/Order/CommandHandler/IssueStandardRefundHandler.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/Adapter/Order/CommandHandler/IssueStandardRefundHandler.php'
         file: src/Adapter/Order/CommandHandler/IssueStandardRefundHandler.php
 locations:
     - 'front office'

@@ -7,7 +7,7 @@ title: LogSeverityChoiceType
 ChoiceType of PrestaShopLogger Log levels
 
 - Namespace: PrestaShopBundle\Form\Admin\Type
-- Reference: [LogSeverityChoiceType](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/PrestaShopBundle/Form/Admin/Type/LogSeverityChoiceType.php)
+- Reference: [LogSeverityChoiceType](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Form/Admin/Type/LogSeverityChoiceType.php)
 
 ## Type options
 

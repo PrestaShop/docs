@@ -111,7 +111,7 @@ The `PrestaShopAdminController` provides helper methods to access common PrestaS
 - `$this->dispatchHookWithParameters()` - Dispatch hooks
 - `$this->presentGrid()` - Present grid data
 
-See the complete list in the [PrestaShopAdminController source code](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/PrestaShopBundle/Controller/Admin/PrestaShopAdminController.php).
+See the complete list in the [PrestaShopAdminController source code](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Controller/Admin/PrestaShopAdminController.php).
 {{% /notice %}}
 
 {{% notice warning %}}
@@ -317,7 +317,7 @@ The new base controller provides convenient helper methods for commonly used ser
 - `$this->getRouter()` - Access router service
 - `$this->getFlashBag()` - Access flash messages
 
-See the [full list of helper methods](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/PrestaShopBundle/Controller/Admin/PrestaShopAdminController.php) in the class.
+See the [full list of helper methods](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Controller/Admin/PrestaShopAdminController.php) in the class.
 
 {{% notice info %}}
 **Learn more about Symfony controllers:**

@@ -4,7 +4,7 @@ hidden: true
 hookTitle: 'Triggers after product data is prepared for e-mail template'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/PaymentModule.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/PaymentModule.php'
         file: classes/PaymentModule.php
 locations:
     - 'front office'

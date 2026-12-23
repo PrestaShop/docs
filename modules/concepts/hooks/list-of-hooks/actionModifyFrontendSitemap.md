@@ -4,7 +4,7 @@ hidden: true
 hookTitle: 'Add or remove links on sitemap page'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/controllers/front/SitemapController.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/controllers/front/SitemapController.php'
         file: controllers/front/SitemapController.php
 locations:
     - 'front office'
