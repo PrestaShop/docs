@@ -12,17 +12,40 @@ weight: 4
 The database structure of PrestaShop can be found in `install/data/db_structure.sql` ([9.0.x releases example](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/install-dev/data/db_structure.sql)).
 
 It is used one time, during the installation of PrestaShop.
-It contains the structure of almost all tables. If a table needs to be added or
-modified, this the file you should open.
+It contains the structure of all core tables. If a table needs to be added or
+modified, this is the file you should open.
 
-### Table in DB but not in db_structure.sql
+### Tables mapped by Doctrine entities
 
-Some tables are now linked to [Doctrine](https://www.doctrine-project.org/) entities
-(i.e stocks). If their `ObjectModel` (= legacy) equivalent does not exist,
-the entity is probably only managed by Doctrine.
+Some core tables are also mapped by [Doctrine](https://www.doctrine-project.org/) entities, stored in `src/PrestaShopBundle/Entity/`.
+The installer does not create or update any table from these entities: `db_structure.sql` must describe every core table, including the tables mapped by an entity.
 
-In that case, updating the table can be done by modifying the related entity
-stored in `src/PrestaShopBundle/Entity/`.
+When you add an entity or change its mapping, you must update `db_structure.sql` in the same pull request, and provide the matching update file in the Update Assistant repository (see [Defining changes](#defining-changes)).
+The `prestashop:schema:update-without-foreign --dump-sql` command helps you write these queries. Its output contains your own table prefix and storage engine: replace them with the [placeholders](#placeholders). See [Upgrade module contribution]({{< relref "/9/contribute/contribution-guidelines/upgrade-module" >}}).
+
+Modules are responsible for their own tables, see [Creating the database]({{< relref "/9/modules/concepts/doctrine/#creating-the-database" >}}).
+
+{{% notice note %}}
+Before PrestaShop 9.0.0, the installer ran the `prestashop:schema:update-without-foreign` command after loading `db_structure.sql` ([PrestaShop#36233](https://github.com/PrestaShop/PrestaShop/pull/36233) removed it).
+The Update Assistant also ran it after the update files, up to version 5.0.1 ([autoupgrade#636](https://github.com/PrestaShop/autoupgrade/pull/636) removed it), as did the `Upgrade` class shipped with PrestaShop 1.7.
+This command could create or alter tables and columns described only by an entity, so `db_structure.sql` alone is not a reliable reference for the database of a shop installed before 9.0.0 or updated with an earlier version of the Update Assistant.
+{{% /notice %}}
+
+### Placeholders
+
+The core SQL files do not contain the table prefix or the storage engine.
+They use placeholders, replaced by a plain text substitution on the whole file when it is loaded, including string values and `/* PHP:... */` calls:
+
+| Placeholder | Replaced with | `db_structure.sql` | `db_data.sql` | Update files (`/upgrade/sql/`) |
+|---|---|---|---|---|
+| `PREFIX_` | The table prefix (`_DB_PREFIX_`) | Yes | Yes | Yes |
+| `ENGINE_TYPE` | The storage engine (`_MYSQL_ENGINE_`, or `MyISAM` in update files if it is not defined) | Yes | Yes | Yes |
+| `COLLATION` | `COLLATE` followed by the database collation, if it is `utf8mb4_general_ci` or `utf8mb4_unicode_ci`, nothing otherwise | Yes | No | No |
+| `DB_NAME` | The database name (`_DB_NAME_`) | No | No | Yes |
+
+A placeholder that is not replaced stays in the query as is.
+You must not use `COLLATION` in an update file: the query fails with a syntax error, and the Update Assistant only logs a warning.
+Write the collation explicitly instead, for example `DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`.
 
 ## Database content
 
