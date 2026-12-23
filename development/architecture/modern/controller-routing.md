@@ -246,7 +246,7 @@ admin_system_information:
     path: system_information
     methods: [GET]
     defaults:
-        _controller: 'PrestaShopBundle\Controller\Admin\AdvancedParameters\SystemInformationController::indexAction'
+        _controller: 'PrestaShopBundle\Controller\Admin\Configure\AdvancedParameters\SystemInformationController::indexAction'
         _legacy_controller: AdminInformation
         _legacy_link: AdminInformation
 ```

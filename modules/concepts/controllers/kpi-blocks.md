@@ -20,30 +20,33 @@ You can follow these steps to easily add a KPI row to a modern page:
     Example from translations page:
     ```yaml
     prestashop.core.kpi_row.factory.translations_page:
-        class: PrestaShop\PrestaShop\Core\Kpi\Row\KpiRowFactory
+        class: PrestaShop\PrestaShop\Core\Kpi\Row\HookableKpiRowFactory
         arguments:
-            - '@prestashop.adapter.kpi.enabled_languages'
-            - '@prestashop.adapter.kpi.main_country'
-            - '@prestashop.adapter.kpi.translations'
+            - - '@prestashop.adapter.kpi.enabled_languages'
+              - '@prestashop.adapter.kpi.main_country'
+              - '@prestashop.adapter.kpi.translations'
+            - '@prestashop.core.hook.dispatcher'
+            - 'translations'
     ```
     
-    {{% notice note %}}The KPI row factory accepts an unlimited number of arguments, each argument being a KPI that will be built into a KPI row.
+    {{% notice note %}}The first argument is the list of KPIs built into the KPI row, it accepts any number of KPIs. The last argument is the KPI row identifier, used to name the hook described in [Alter an existing Kpi row](#alter-an-existing-kpi-row).
     {{% /notice %}}
 
-* Build the KPI row in your controller's action and assign it to twig by returning it:
+* Build the KPI row in your controller's action and pass it to the Twig template:
 
     ```php
     <?php
-    public function showSettingsAction(Request $request)
-    {
-        // Create the KPI row factory service
-        $kpiRowFactory = $this->get('prestashop.core.kpi_row.factory.your_page');
-
-        return [
+    public function showSettingsAction(
+        Request $request,
+        // Inject the KPI row factory service
+        #[Autowire(service: 'prestashop.core.kpi_row.factory.your_page')]
+        HookableKpiRowFactory $kpiRowFactory
+    ): Response {
+        return $this->render('@Modules/yourmodule/views/templates/admin/settings.html.twig', [
             // Assign the built KPI row to the view
             'kpiRow' => $kpiRowFactory->build(),
             ...
-        ];
+        ]);
     }
     ```
 
@@ -53,7 +56,7 @@ You can follow these steps to easily add a KPI row to a modern page:
     {% block translations_kpis_row %}
         <div class="row">
             {{ render(controller(
-                'PrestaShopBundle:Admin\\Common:renderKpiRow',
+                'PrestaShopBundle\\Controller\\Admin\\CommonController::renderKpiRowAction',
                 { 'kpiRow': kpiRow }
             )) }}
         </div>
