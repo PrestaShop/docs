@@ -4,7 +4,7 @@ hidden: true
 hookTitle: 'Allows to make extra action while a log is triggered'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/log/AbstractLogger.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/log/AbstractLogger.php'
         file: classes/log/AbstractLogger.php
 locations:
     - 'back office'

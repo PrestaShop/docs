@@ -7,7 +7,7 @@ title: SearchAndResetType
 FormType used in rendering of "Search and Reset" action in Grids.
 
 - Namespace: PrestaShopBundle\Form\Admin\Type
-- Reference: [SearchAndResetType](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/PrestaShopBundle/Form/Admin/Type/SearchAndResetType.php)
+- Reference: [SearchAndResetType](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Form/Admin/Type/SearchAndResetType.php)
 
 ## Type options
 

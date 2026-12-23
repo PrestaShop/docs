@@ -7,7 +7,7 @@ title: CustomContentType
 Type is used to add any content at any position of the form, rather than the actual field.
 
 - Namespace: PrestaShopBundle\Form\Admin\Type
-- Reference: [CustomContentType](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/PrestaShopBundle/Form/Admin/Type/CustomContentType.php)
+- Reference: [CustomContentType](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Form/Admin/Type/CustomContentType.php)
 
 ## Type options
 

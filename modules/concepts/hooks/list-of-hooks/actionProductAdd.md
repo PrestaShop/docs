@@ -4,7 +4,7 @@ hidden: true
 hookTitle: 'Product creation'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/Adapter/Product/Update/ProductDuplicator.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/Adapter/Product/Update/ProductDuplicator.php'
         file: src/Adapter/Product/Update/ProductDuplicator.php
 locations:
     - 'front office'

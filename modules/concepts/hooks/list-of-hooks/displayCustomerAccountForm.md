@@ -4,7 +4,7 @@ hidden: true
 hookTitle: 'Customer account creation form'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/form/CustomerForm.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/form/CustomerForm.php'
         file: classes/form/CustomerForm.php
 locations:
     - 'front office'

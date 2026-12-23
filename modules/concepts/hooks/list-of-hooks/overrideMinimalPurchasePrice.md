@@ -4,10 +4,10 @@ hidden: true
 hookTitle: ''
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/controller/ModuleFrontController.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/controller/ModuleFrontController.php'
         file: classes/controller/ModuleFrontController.php
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/Adapter/Presenter/Cart/CartLazyArray.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/Adapter/Presenter/Cart/CartLazyArray.php'
         file: src/Adapter/Presenter/Cart/CartLazyArray.php
 locations:
     - 'front office'

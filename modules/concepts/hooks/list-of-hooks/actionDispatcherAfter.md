@@ -4,13 +4,13 @@ hidden: true
 hookTitle: 'After dispatch'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/Dispatcher.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/Dispatcher.php'
         file: classes/Dispatcher.php
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/PrestaShopBundle/Controller/Admin/LegacyController.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Controller/Admin/LegacyController.php'
         file: src/PrestaShopBundle/Controller/Admin/LegacyController.php
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/PrestaShopBundle/EventListener/ActionDispatcherLegacyHooksSubscriber.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/EventListener/ActionDispatcherLegacyHooksSubscriber.php'
         file: src/PrestaShopBundle/EventListener/ActionDispatcherLegacyHooksSubscriber.php
 locations:
     - 'front office'

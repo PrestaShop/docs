@@ -4,7 +4,7 @@ hidden: true
 hookTitle: 'Build the variables used in email layout rendering'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/Core/MailTemplate/Layout/LayoutVariablesBuilderInterface.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/Core/MailTemplate/Layout/LayoutVariablesBuilderInterface.php'
         file: src/Core/MailTemplate/Layout/LayoutVariablesBuilderInterface.php
 locations:
     - 'front office'

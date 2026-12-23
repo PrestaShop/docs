@@ -4,7 +4,7 @@ hidden: true
 hookTitle: ''
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/Configuration.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/Configuration.php'
         file: classes/Configuration.php
 locations:
     - 'front office'

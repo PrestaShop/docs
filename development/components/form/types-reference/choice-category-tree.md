@@ -7,7 +7,7 @@ title: ChoiceCategoriesTreeType
 This form class is responsible for creating a category selector using a tree view
 
 - Namespace: `PrestaShopBundle\Form\Admin\Type`
-- Reference: [ChoiceCategoriesTreeType](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/PrestaShopBundle/Form/Admin/Type/ChoiceCategoriesTreeType.php)
+- Reference: [ChoiceCategoriesTreeType](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Form/Admin/Type/ChoiceCategoriesTreeType.php)
 
 ## Type options
 

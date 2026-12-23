@@ -7,7 +7,7 @@ title: PriceReductionType
 Responsible for creating form for price reduction
 
 - Namespace: PrestaShopBundle\Form\Admin\Type
-- Reference: [PriceReductionType](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/PrestaShopBundle/Form/Admin/Type/PriceReductionType.php)
+- Reference: [PriceReductionType](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Form/Admin/Type/PriceReductionType.php)
 
 ## Type options
 

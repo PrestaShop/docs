@@ -4,7 +4,7 @@ hidden: true
 hookTitle: 'Display new elements in back office product page, Extra tab'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.0.x/src/PrestaShopBundle/Form/Admin/Sell/Product/ExtraModulesType.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Form/Admin/Sell/Product/ExtraModulesType.php'
         file: src/PrestaShopBundle/Form/Admin/Sell/Product/ExtraModulesType.php
 locations:
     - 'back office'

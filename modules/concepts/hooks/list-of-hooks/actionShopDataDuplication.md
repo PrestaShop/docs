@@ -4,10 +4,10 @@ hidden: true
 hookTitle: ''
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/shop/Shop.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/shop/Shop.php'
         file: classes/shop/Shop.php
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/controllers/admin/AdminShopController.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/controllers/admin/AdminShopController.php'
         file: controllers/admin/AdminShopController.php
 locations:
     - 'front office'

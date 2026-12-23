@@ -20,7 +20,7 @@ The `Link` component generates URLs for various PrestaShop routes. It provides a
 - `getModuleLink()`
 - `getPageLink()`
 
-and many more. To discover all available methods, you can explore the [Link class](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/Link.php).
+and many more. To discover all available methods, you can explore the [Link class](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/Link.php).
 
 {{% notice info %}}
 While possible, it is discouraged to instantiate the `Link` class by yourself. Please use the `Link` provided by a `Context`.

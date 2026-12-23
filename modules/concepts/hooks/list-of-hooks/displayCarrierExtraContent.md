@@ -4,10 +4,10 @@ hidden: true
 hookTitle: 'Display additional content for a carrier (e.g pickup points)'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/checkout/DeliveryOptionsFinder.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/checkout/DeliveryOptionsFinder.php'
         file: classes/checkout/DeliveryOptionsFinder.php
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/Adapter/Shipment/DeliveryOptionsProvider.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/Adapter/Shipment/DeliveryOptionsProvider.php'
         file: src/Adapter/Shipment/DeliveryOptionsProvider.php
 locations:
     - 'front office'
