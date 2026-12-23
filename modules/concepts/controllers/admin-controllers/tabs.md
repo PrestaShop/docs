@@ -342,7 +342,7 @@ And now you have your menu link directing to your Symfony controller with a nice
 
 Modern controllers can also be registered via the `$tabs` property. You don't need to manually create the Tab object in this case, and you can take full advantage of the Symfony routing (no need for `_legacy_link`).
 
-Here is an example with a Symfony controller (example comes from the [ps_linklist](https://github.com/PrestaShop/ps_linklist) module). Nothing specific in this controller but notice the security annotation `@AdminSecurity` that uses `request.get('_legacy_controller')` which will make the link between this controller and the routing configuration.
+Here is an example with a Symfony controller (example comes from the [ps_linklist](https://github.com/PrestaShop/ps_linklist) module). Nothing specific in this controller but notice the security attribute `#[AdminSecurity]` that uses `request.get('_legacy_controller')` which will make the link between this controller and the routing configuration.
 
 ```php
 <?php
@@ -350,23 +350,12 @@ Here is an example with a Symfony controller (example comes from the [ps_linklis
 
 namespace PrestaShop\Module\LinkList\Controller\Admin\Improve\Design;
 
-use PrestaShopBundle\Security\Annotation\AdminSecurity;
+use PrestaShopBundle\Security\Attribute\AdminSecurity;
 // (...)
 
-/**
- * Class LinkBlockController.
- *
- * @ModuleActivated(moduleName="ps_linklist", redirectRoute="admin_module_manage")
- */
 class LinkBlockController extends FrameworkBundleAdminController
 {
-    /**
-     * @AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message="Access denied.")
-     *
-     * @param Request $request
-     *
-     * @return Response
-     */
+    #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'Access denied.')]
     public function listAction(Request $request)
     {
         // (...)
@@ -374,7 +363,7 @@ class LinkBlockController extends FrameworkBundleAdminController
 }
 ```
 
-Now here is the routing configuration. We can see the `_legacy_controller` option is present with a value of `AdminLinkWidget`. This will be used for the `AdminSecurity` annotation, but also as our Tab's **class_name**.
+Now here is the routing configuration. We can see the `_legacy_controller` option is present with a value of `AdminLinkWidget`. This will be used for the `AdminSecurity` attribute, but also as our Tab's **class_name**.
 
 ```yaml
 # yourmodule/config/routes.yml
