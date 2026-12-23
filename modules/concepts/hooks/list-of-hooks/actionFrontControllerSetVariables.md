@@ -27,6 +27,10 @@ description: 'Add variables to javascript object that is available in Front Offi
       array(
         'templateVars' => &(array)
       );
+```
+
+## Example implementation
+
 ```php
     <?php
     public function hookActionFrontControllerSetVariables()

@@ -39,7 +39,6 @@ Create an AdminApi client with custom description.
 ```bash
 bin/console prestashop:api-client create DevDocs --description="Made by DevDocs"
 ```
-```
 
 Create an AdminApi client and display only secret.
 
