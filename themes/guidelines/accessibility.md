@@ -16,7 +16,7 @@ For Hummingbird's concrete implementation (focus management helpers, theme state
 
 ## Semantic HTML
 
-Correct HTML semantics are the foundation of accessibility. See [Coding standards]({{< relref "/9/themes/guidelines/coding-standards#html" >}}) for the full HTML rules. Accessibility-specific additions:
+Correct HTML semantics are the foundation of accessibility. See [Coding standards]({{< relref "/9/themes/guidelines/coding-standards#html--smarty" >}}) for the full HTML rules. Accessibility-specific additions:
 
 - `<h1>`–`<h6>` in order, no skipping levels headings define the document outline for screen reader users
 - Provide text alternatives for all non-text content: `alt` on images, captions on video and audio
