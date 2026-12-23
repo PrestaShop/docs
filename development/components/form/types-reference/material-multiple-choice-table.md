@@ -35,7 +35,7 @@ Learn more about [Javascript components and how to use them]({{<relref "/9/devel
 <?php
 // path/to/your/CustomType.php
     
-use PrestaShopBundle\Form\Admin\Type\MaterialMultipleChoiceTableType;
+use PrestaShopBundle\Form\Admin\Type\Material\MaterialMultipleChoiceTableType;
 use Symfony\Component\Form\AbstractType;
 
 class CustomType extends AbstractType
