@@ -65,7 +65,7 @@ $result = $db->getRow($request);
 As the method deals with raw SQL requests, the `_DB_PREFIX_` must be used.
 
 Returns an associative array containing the first row of the query.
-This function automatically adds "LIMIT 1" to the query.
+This function automatically adds "LIMIT 1" to the query. Do not write a `LIMIT` clause yourself: the query would end with `LIMIT 1 LIMIT 1`, which is a SQL syntax error. If you need your own `LIMIT`, use `executeS()`.
 
 #### Retrieving only a single value
 
@@ -81,6 +81,8 @@ As the method deals with raw SQL requests, the `_DB_PREFIX_` must be used.
 This method is convenient if you want to retrieve only one value from the database.
 
 It avoids to loop in several arrays in order to get the first value of the first row.
+
+This method relies on `getRow()`, so "LIMIT 1" is also added automatically: do not write a `LIMIT` clause in the query.
 
 ### Get the number of rows in a result
 
