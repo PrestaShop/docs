@@ -222,7 +222,7 @@ Now we have created and loaded your controller, you need to declare a route. A r
 
 ## How to map an action of your controller to a URI
 
-This is really simple (and very well documented in Symfony's [Routing component documentation](https://symfony.com/doc/4.4/routing.html)):
+This is really simple (and very well documented in Symfony's [Routing component documentation](https://symfony.com/doc/6.4/routing.html)):
 
 For instance:
 
@@ -285,6 +285,16 @@ In order to generate the valid URI of a controller you created from inside the m
                return $router->generate('my_route_name');
         }
     }
+```
+
+### Building public module asset URLs
+
+Inside a Symfony Back Office controller, `$request->getBasePath()` returns the Back Office directory prefix (for example `/admin-dev`), not the shop root. Building static asset URLs from `$request->getBasePath() . '/modules/your-module/...'` therefore points to `/admin-dev/modules/...` and returns 404.
+
+Use the shop physical URI from `ShopContext` instead:
+
+```php
+$assetBase = rtrim($this->getShopContext()->getPhysicalUri(), '/') . '/modules/your-module/views/';
 ```
 
 
