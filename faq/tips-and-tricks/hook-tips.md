@@ -13,7 +13,7 @@ if ('AdminOrders' === Tools::getValue('controller')) {
 }
 ```
 
-In case we are using Prestashop version lower than 1.7.7.0, then Order page is not yet migrated to Symfony framework and we can check if it has following query parameters:
+In case we are using PrestaShop version lower than 1.7.7.0, then Order page is not yet migrated to Symfony framework and we can check if it has following query parameters:
 ```php
 if (Tools::getValue('addorder')) {
     // this way we know this is order create page
@@ -24,20 +24,25 @@ if (Tools::getValue('vieworder')) {
 }
 ```
 
-If we are using Prestashop 1.7.7.0 or above, then Order page is already migrated to Symfony framework,
-meaning that each page has its own route and a dedicated [action](https://symfony.com/doc/3.4/routing.html),
-so one way to check which route we are in would be to extract it from request like following:
+If we are using PrestaShop 1.7.7.0 or above, then Order page is already migrated to Symfony framework,
+meaning that each page has its own route and a dedicated [action](https://symfony.com/doc/6.4/routing.html),
+so one way to check which route we are in would be to extract it from the current request:
 ```php
-$currentRoute = \PrestaShop\PrestaShop\Adapter\SymfonyContainer::getInstance()
+$request = \PrestaShop\PrestaShop\Adapter\SymfonyContainer::getInstance()
     ->get('request_stack')
-    ->getMasterRequest()
-    ->get('_route')
+    ->getMainRequest()
 ;
 
+$currentRoute = $request?->attributes->get('_route');
+
 if ('admin_orders_create' === $currentRoute) {
-    // now we know for sure, that we are in order create page
+    // now we know for sure that we are on the order create page
 }
 ```
+
+{{% notice note %}}
+In PrestaShop 9 (Symfony 6.4), `RequestStack::getMasterRequest()` was removed in favor of `getMainRequest()`. Using `getMasterRequest()` throws a fatal error.
+{{% /notice %}}
 
 Other methods are available. For example, thanks to `LegacyParametersConverter` which was introduced in 1.7.7.0, you can get controller action parameter using following approach:
 
