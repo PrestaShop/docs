@@ -4,7 +4,7 @@ hidden: true
 hookTitle: 'Triggers after loading routes'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/Dispatcher.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/Dispatcher.php'
         file: classes/Dispatcher.php
 locations:
     - 'front office'

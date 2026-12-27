@@ -4,7 +4,7 @@ hidden: true
 hookTitle: ''
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/form/FormField.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/form/FormField.php'
         file: classes/form/FormField.php
 locations:
     - 'front office'

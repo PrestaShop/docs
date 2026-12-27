@@ -4,10 +4,10 @@ hidden: true
 hookTitle: ''
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/Combination.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/Combination.php'
         file: classes/Combination.php
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/Adapter/Product/Combination/Create/CombinationCreator.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/Adapter/Product/Combination/Create/CombinationCreator.php'
         file: src/Adapter/Product/Combination/Create/CombinationCreator.php
 locations:
     - 'front office'

@@ -7,7 +7,7 @@ title: ProfileChoiceType
 Class ProfileChoiceType is choice type for selecting employee's profile.
 
 - Namespace: PrestaShopBundle\Form\Admin\Type\Common\Team
-- Reference: [ProfileChoiceType](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/PrestaShopBundle/Form/Admin/Type/Common/Team/ProfileChoiceType.php)
+- Reference: [ProfileChoiceType](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Form/Admin/Type/Common/Team/ProfileChoiceType.php)
 
 ## Type options
 

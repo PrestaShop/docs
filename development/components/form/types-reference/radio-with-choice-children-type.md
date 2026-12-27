@@ -7,7 +7,7 @@ title: RadioWithChoiceChildrenType
 Combination of a RadioType and a ChoiceType fields
 
 - Namespace: PrestaShopBundle\Form\Admin\Type
-- Reference: [RadioWithChoiceChildrenType](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/PrestaShopBundle/Form/Admin/Type/RadioWithChoiceChildrenType.php)
+- Reference: [RadioWithChoiceChildrenType](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Form/Admin/Type/RadioWithChoiceChildrenType.php)
 
 ## Type options
 

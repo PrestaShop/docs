@@ -4,7 +4,7 @@ hidden: true
 hookTitle: 'Called when checking if an order has been shipped'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/order/Order.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/order/Order.php'
         file: classes/order/Order.php
 locations:
     - 'front office'

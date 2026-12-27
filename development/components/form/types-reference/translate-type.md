@@ -7,7 +7,7 @@ title: TranslateType
 This form class is responsible for creating a translatable form. Language selection uses tabs.
 
 - Namespace: PrestaShopBundle\Form\Admin\Type
-- Reference: [TranslateType](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/PrestaShopBundle/Form/Admin/Type/TranslateType.php)
+- Reference: [TranslateType](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Form/Admin/Type/TranslateType.php)
 
 ## Type options
 

@@ -4,10 +4,10 @@ hidden: true
 hookTitle: 'Before customer account creation'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/checkout/CheckoutPersonalInformationStep.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/checkout/CheckoutPersonalInformationStep.php'
         file: classes/checkout/CheckoutPersonalInformationStep.php
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/controllers/front/RegistrationController.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/controllers/front/RegistrationController.php'
         file: controllers/front/RegistrationController.php
 locations:
     - 'front office'

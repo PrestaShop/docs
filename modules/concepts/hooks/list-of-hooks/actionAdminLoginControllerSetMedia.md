@@ -4,7 +4,7 @@ hidden: true
 hookTitle: 'Set media on admin login page header'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/PrestaShopBundle/Twig/Component/Login/LoginHeadTag.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Twig/Component/Login/LoginHeadTag.php'
         file: src/PrestaShopBundle/Twig/Component/Login/LoginHeadTag.php
 locations:
     - 'back office'

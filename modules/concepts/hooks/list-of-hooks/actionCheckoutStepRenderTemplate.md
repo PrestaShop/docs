@@ -4,7 +4,7 @@ hidden: true
 hookTitle: 'Modify the parameters of the checkout step template rendering'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/checkout/AbstractCheckoutStep.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/checkout/AbstractCheckoutStep.php'
         file: classes/checkout/AbstractCheckoutStep.php
 locations:
     - 'front office'

@@ -4,7 +4,7 @@ hidden: true
 hookTitle: 'Allows modules to provide custom PDF template objects'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.0.x/classes/pdf/PDF.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/pdf/PDF.php'
         file: classes/pdf/PDF.php
 locations:
     - 'back office'

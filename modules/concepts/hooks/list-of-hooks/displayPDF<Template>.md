@@ -4,19 +4,19 @@ hidden: true
 hookTitle: 'Add content to PDF templates'
 files:
     - 
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/8.1.x/pdf/delivery-slip.tpl'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/pdf/delivery-slip.tpl'
         file: 'pdf/delivery-slip.tpl'
     - 
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/8.1.x/pdf/invoice-b2b.tpl'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/pdf/invoice-b2b.tpl'
         file: 'pdf/invoice-b2b.tpl'
     - 
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/8.1.x/pdf/invoice.tpl'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/pdf/invoice.tpl'
         file: 'pdf/invoice.tpl'
     - 
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/8.1.x/pdf/order-return.tpl'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/pdf/order-return.tpl'
         file: 'pdf/order-return.tpl'
     - 
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/8.1.x/pdf/order-slip.tpl'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/pdf/order-slip.tpl'
         file: 'pdf/order-slip.tpl'
 locations:
     - 'front office'

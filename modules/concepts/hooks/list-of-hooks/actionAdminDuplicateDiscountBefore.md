@@ -4,7 +4,7 @@ hidden: true
 hookTitle: ''
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/Adapter/Discount/Update/DiscountDuplicator.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/Adapter/Discount/Update/DiscountDuplicator.php'
         file: src/Adapter/Discount/Update/DiscountDuplicator.php
 locations:
     - 'back office'

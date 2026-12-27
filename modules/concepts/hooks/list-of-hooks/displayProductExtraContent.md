@@ -4,10 +4,10 @@ hidden: true
 hookTitle: 'Add content to the product page'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/Core/Product/ProductExtraContent.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/Core/Product/ProductExtraContent.php'
         file: src/Core/Product/ProductExtraContent.php
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/Core/Product/ProductExtraContentFinder.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/Core/Product/ProductExtraContentFinder.php'
         file: src/Core/Product/ProductExtraContentFinder.php
 locations:
     - 'front office'

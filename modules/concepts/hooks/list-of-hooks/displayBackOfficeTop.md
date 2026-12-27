@@ -4,13 +4,13 @@ hidden: true
 hookTitle: 'Administration panel hover the tabs'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/controller/AdminController.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/controller/AdminController.php'
         file: classes/controller/AdminController.php
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/PrestaShopBundle/Resources/views/Admin/Layout/default_layout.html.twig'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Resources/views/Admin/Layout/default_layout.html.twig'
         file: src/PrestaShopBundle/Resources/views/Admin/Layout/default_layout.html.twig
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/PrestaShopBundle/Resources/views/Admin/Layout/legacy_layout.html.twig'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Resources/views/Admin/Layout/legacy_layout.html.twig'
         file: src/PrestaShopBundle/Resources/views/Admin/Layout/legacy_layout.html.twig
 locations:
     - 'back office'

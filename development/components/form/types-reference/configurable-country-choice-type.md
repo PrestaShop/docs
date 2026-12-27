@@ -7,7 +7,7 @@ title: ConfigurableCountryChoiceType
 Class responsible for providing configurable countries list
 
 - Namespace: PrestaShopBundle\Form\Admin\Type
-- Reference: [ConfigurableCountryChoiceType](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/PrestaShopBundle/Form/Admin/Type/ConfigurableCountryChoiceType.php)
+- Reference: [ConfigurableCountryChoiceType](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Form/Admin/Type/ConfigurableCountryChoiceType.php)
 
 ## Type options
 

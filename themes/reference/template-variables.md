@@ -262,4 +262,4 @@ Miscellaneous helpers: breadcrumb, CSRF tokens, debug flag, and current timestam
 
 The variables above are available on every front-office page. Controllers also inject page-specific variables. For example `$product` on the product page, `$listing` on category and search pages, `$order` on the order confirmation page.
 
-See the source controllers in [`classes/controller/`](https://github.com/PrestaShop/PrestaShop/blob/9.0.x/classes/controller/) and the relevant `.tpl` templates for the full list of variables available on each page.
+See the source controllers in [`classes/controller/`](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/controller/) and the relevant `.tpl` templates for the full list of variables available on each page.

@@ -4,7 +4,7 @@ hidden: true
 hookTitle: ''
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/Core/Cart/CartRuleCalculator.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/Core/Cart/CartRuleCalculator.php'
         file: src/Core/Cart/CartRuleCalculator.php
 locations:
     - 'front office'

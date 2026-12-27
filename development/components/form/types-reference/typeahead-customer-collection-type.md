@@ -7,7 +7,7 @@ title: TypeaheadCustomerCollectionType
 This form class is responsible for selecting a customer.
 
 - Namespace: PrestaShopBundle\Form\Admin\Type
-- Reference: [TypeaheadCustomerCollectionType](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/PrestaShopBundle/Form/Admin/Type/TypeaheadCustomerCollectionType.php)
+- Reference: [TypeaheadCustomerCollectionType](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Form/Admin/Type/TypeaheadCustomerCollectionType.php)
 
 ## Type options
 

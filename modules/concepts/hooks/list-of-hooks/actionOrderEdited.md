@@ -4,13 +4,13 @@ hidden: true
 hookTitle: 'Order edited'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/Adapter/Order/CommandHandler/AddProductToOrderHandler.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/Adapter/Order/CommandHandler/AddProductToOrderHandler.php'
         file: src/Adapter/Order/CommandHandler/AddProductToOrderHandler.php
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/Adapter/Order/CommandHandler/DeleteProductFromOrderHandler.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/Adapter/Order/CommandHandler/DeleteProductFromOrderHandler.php'
         file: src/Adapter/Order/CommandHandler/DeleteProductFromOrderHandler.php
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/Adapter/Order/CommandHandler/UpdateProductInOrderHandler.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/Adapter/Order/CommandHandler/UpdateProductInOrderHandler.php'
         file: src/Adapter/Order/CommandHandler/UpdateProductInOrderHandler.php
 locations:
     - 'front office'

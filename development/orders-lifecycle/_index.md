@@ -113,9 +113,9 @@ click `More actions -> Send pre-filled Order to the Customer by email` in summar
 {{% notice note %}}
 **Dive more in PrestaShop's Checkout process:**
 Learn how it works under the hood by looking at:
-- [classes/checkout/CheckoutSession.php](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/checkout/CheckoutSession.php)
-- [classes/checkout/CheckoutProcess.php](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/checkout/CheckoutProcess.php)
-- [classes/checkout/CheckoutStepInterface.php](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/checkout/CheckoutStepInterface.php)
+- [classes/checkout/CheckoutSession.php](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/checkout/CheckoutSession.php)
+- [classes/checkout/CheckoutProcess.php](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/checkout/CheckoutProcess.php)
+- [classes/checkout/CheckoutStepInterface.php](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/checkout/CheckoutStepInterface.php)
 
 {{% /notice %}}
 

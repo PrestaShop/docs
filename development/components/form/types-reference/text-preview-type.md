@@ -7,7 +7,7 @@ title: TextPreviewType
 This form type displays a text value without providing an interactive input to edit it. It is based on a hidden input so it could be changed programmatically, or used just to display data in a form.
 
 - Namespace: PrestaShopBundle\Form\Admin\Type
-- Reference: [TextPreviewType](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/PrestaShopBundle/Form/Admin/Type/TextPreviewType.php)
+- Reference: [TextPreviewType](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Form/Admin/Type/TextPreviewType.php)
 
 ## Type options
 

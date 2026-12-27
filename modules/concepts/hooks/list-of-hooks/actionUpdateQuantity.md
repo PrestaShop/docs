@@ -4,16 +4,16 @@ hidden: true
 hookTitle: 'Quantity update'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/stock/StockAvailable.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/stock/StockAvailable.php'
         file: classes/stock/StockAvailable.php
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/Adapter/Product/Combination/Update/CombinationStockUpdater.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/Adapter/Product/Combination/Update/CombinationStockUpdater.php'
         file: src/Adapter/Product/Combination/Update/CombinationStockUpdater.php
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/Adapter/Product/Stock/Update/ProductStockUpdater.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/Adapter/Product/Stock/Update/ProductStockUpdater.php'
         file: src/Adapter/Product/Stock/Update/ProductStockUpdater.php
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/Core/Stock/StockManager.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/Core/Stock/StockManager.php'
         file: src/Core/Stock/StockManager.php
 locations:
     - 'front office'

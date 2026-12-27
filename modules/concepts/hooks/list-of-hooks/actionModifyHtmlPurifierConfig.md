@@ -4,7 +4,7 @@ hidden: true
 hookTitle: 'Called when configuring HTMLPurifier'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/Tools.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/Tools.php'
         file: classes/Tools.php
 locations:
     - 'front office'

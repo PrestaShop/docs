@@ -7,7 +7,7 @@ title: IconButtonType
 A form button with material icon.
 
 - Namespace: PrestaShopBundle\Form\Admin\Type
-- Reference: [IconButtonType](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/PrestaShopBundle/Form/Admin/Type/IconButtonType.php)
+- Reference: [IconButtonType](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Form/Admin/Type/IconButtonType.php)
 
 ## Type options
 

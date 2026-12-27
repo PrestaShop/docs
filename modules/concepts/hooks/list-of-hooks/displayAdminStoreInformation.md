@@ -4,7 +4,7 @@ hidden: true
 hookTitle: 'Display extra store information'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/PrestaShopBundle/Resources/views/Admin/Configure/AdvancedParameters/system_information.html.twig'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Resources/views/Admin/Configure/AdvancedParameters/system_information.html.twig'
         file: src/PrestaShopBundle/Resources/views/Admin/Configure/AdvancedParameters/system_information.html.twig
 locations:
     - 'back office'

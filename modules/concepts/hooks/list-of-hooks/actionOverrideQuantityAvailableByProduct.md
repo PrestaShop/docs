@@ -4,7 +4,7 @@ hidden: true
 hookTitle: 'Override available quantity by product'
 files:
     -
-        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/stock/StockAvailable.php'
+        url: 'https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/stock/StockAvailable.php'
         file: classes/stock/StockAvailable.php
 locations:
     - 'front office'

@@ -7,7 +7,7 @@ title: EmailType
 Symfony native EmailType extended with IDNConverter (InternationalizedDomainNameConverter) feature
 
 - Namespace: PrestaShopBundle\Form\Admin\Type
-- Reference: [EmailType](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/src/PrestaShopBundle/Form/Admin/Type/EmailType.php)
+- Reference: [EmailType](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Form/Admin/Type/EmailType.php)
 
 ## Type options
 

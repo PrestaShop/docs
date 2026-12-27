@@ -166,7 +166,7 @@ Field type is an important setting, it determines how ObjectModel will format yo
 #### Validation rules reference
 
 Several validation rules are available for your ObjectModel fields.
-[Please refer to the Validate class of PrestaShop](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/Validate.php) for a complete list.
+[Please refer to the Validate class of PrestaShop](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/Validate.php) for a complete list.
 
 ### Add timestamps to your entity (date_add and date_upd)
 
@@ -572,7 +572,7 @@ public function hookActionObjectProductDeleteAfter(Product $product)
 
 Here is the reference of the methods described on this page. Many other methods that we don't described here are available.
 
-See complete implementation here : [ObjectModel.php](https://github.com/PrestaShop/PrestaShop/blob/9.1.x/classes/ObjectModel.php)
+See complete implementation here : [ObjectModel.php](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/classes/ObjectModel.php)
 
 ```php
 /**
