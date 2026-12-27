@@ -142,11 +142,11 @@ First, you need to create a Grid action itself:
 <?php
 // modules/mymodule/src/Grid/Action/Type/
 
-use PrestaShop\PrestaShop\Core\Grid\Action\AbstractRowAction;
+use PrestaShop\PrestaShop\Core\Grid\Action\Row\AbstractRowAction;
 
 /**
  * It extends AbstractRowAction,
- * but you can also implement \PrestaShop\PrestaShop\Core\Grid\Action\RowActionInterface 
+ * but you can also implement \PrestaShop\PrestaShop\Core\Grid\Action\Row\RowActionInterface 
  * if for some reason you want to avoid using the abstract class
  */ 
 final class MySpecificRowAction extends AbstractRowAction
