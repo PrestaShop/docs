@@ -86,22 +86,19 @@ PrestaShop allows merchants to choose which actions (like CREATE, READ, UPDATE, 
 
 So if a logged user wants to manipulate a resource, he or she needs to have the correct rights on the appropriate controller. For instance, to be able to access the "Product Catalog" page the user need READ access, because showing the page requires "reading" the Product information. If the user wants to delete a product, (s)he needs DELETE rights.
 
-To enforce this security policy, you have to set up the adequate checks for each one of the actions of your controller. Policies are declared as _annotations_ on top of every controller Action method:
+To enforce this security policy, you have to set up the adequate checks for each one of the actions of your controller. Policies are declared as PHP _attributes_ on top of every controller Action method:
 
 ```php
 <?php
-use PrestaShopBundle\Security\Annotation\AdminSecurity;
+use PrestaShopBundle\Security\Attribute\AdminSecurity;
 
 class SomeController extends FrameworkBundleAdminController
 {
-    /**
-     * @AdminSecurity(
-     *     "is_granted(['read', 'update', 'create', 'delete'], request.get('_legacy_controller'))",
-     *     message="You do not have permission to update this.",
-     *     redirectRoute="some_route_name"
-     * )
-     *
-     */
+    #[AdminSecurity(
+        "is_granted(['read', 'update', 'create', 'delete'], request.get('_legacy_controller'))",
+        message: 'You do not have permission to update this.',
+        redirectRoute: 'some_route_name'
+    )]
     public function fooAction(Request $request) {
         // action code
     }
@@ -123,8 +120,8 @@ Moreover, if one page allows to modify some prestashop settings, this action can
 {{% callout %}}
 ##### How does this work?
 
-The `AdminSecurity` annotation will check if the logged user is granted to access the Action (ie. to the URL).
-This annotation has 5 properties:
+The `AdminSecurity` attribute will check if the logged user is granted to access the Action (ie. to the URL).
+This attribute has 5 properties:
 
 - The first argument is an evaluated expression that must return a boolean. In this case, we're checking if the user has all the rights on the current Controller.
 
@@ -155,19 +152,17 @@ PrestaShop is provided with a Demo Mode that, when enabled, defines access appli
 The demo mode can be enabled by setting `_PS_MODE_DEMO_` to `true` in `config/defines.inc.php`.
 {{% /notice %}}
 
-When an action needs to be restricted in Demo Mode, you can use the `DemoRestricted` annotation:
+When an action needs to be restricted in Demo Mode, you can use the `DemoRestricted` attribute:
 
 ```php
 <?php
-use PrestaShopBundle\Security\Annotation\DemoRestricted;
+use PrestaShopBundle\Security\Attribute\DemoRestricted;
 
-/**
- * @DemoRestricted("route_to_be_redirected",
- *     message="You can't do this when demo mode is enabled.",
- *     domain="Admin.Global"
- * )
- *
- */
+#[DemoRestricted(
+    redirectRoute: 'route_to_be_redirected',
+    message: "You can't do this when demo mode is enabled.",
+    domain: 'Admin.Global'
+)]
 public function fooAction(Request $request) {
     // do something here
 }

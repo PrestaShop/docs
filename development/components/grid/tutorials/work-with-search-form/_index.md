@@ -168,7 +168,7 @@ You can use the `ResponseBuilder` service to easily create the search response, 
 <?php
 use PrestaShop\PrestaShop\Core\Grid\Definition\Factory\ManufacturerGridDefinitionFactory;
 use PrestaShopBundle\Service\Grid\ResponseBuilder;
-use PrestaShopBundle\Security\Annotation\AdminSecurity;
+use PrestaShopBundle\Security\Attribute\AdminSecurity;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 
@@ -178,12 +178,11 @@ class ManufacturerController extends FrameworkBundleAdminController
     /**
      * Provides filters functionality
      *
-     * @AdminSecurity("is_granted('read', request.get('_legacy_controller'))")
-     *
      * @param Request $request
      *
      * @return RedirectResponse
      */
+    #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function searchAction(Request $request)
     {
         /** @var ResponseBuilder $responseBuilder */
@@ -244,13 +243,12 @@ class ManufacturerController extends FrameworkBundleAdminController
     /**
      * Show manufacturers listing page.
      *
-     * @AdminSecurity("is_granted('read', request.get('_legacy_controller'))")
-     *
      * @param Request $request
      * @param ManufacturerFilters $manufacturerFilters
      *
      * @return Response
      */
+    #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
         Request $request,
         ManufacturerFilters $manufacturerFilters
