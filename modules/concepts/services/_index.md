@@ -278,6 +278,48 @@ class YourService {
 
 This is only possible with service decoration, not service override, because the previous service is still available.
 
+##### Decorate a service that does not always exist
+
+A module that supports several PrestaShop versions can decorate a service that does not exist in all of them.
+A service can also be missing from some containers: for example, your `config/services.yml` file is loaded by the back office, front office and Admin API containers, but some core services are only defined in the back office one.
+By default, the container cannot be compiled when the decorated service does not exist.
+
+Use the `decoration_on_invalid` option to choose what happens in that case:
+
+```yml
+  mymodule.my_decorator:
+    class: 'YourCompany\YourModule\YourService'
+    decorates: 'prestashop.core.some_service'
+    decoration_on_invalid: ignore
+    arguments: ['@mymodule.my_decorator.inner']
+```
+
+| Value | When the decorated service does not exist |
+|---|---|
+| `exception` (default) | The container cannot be compiled. |
+| `ignore` | Your service is removed from the container. Any reference to your service name then fails, so reference the decorated service name in your code: it points to your service when the decoration applies. |
+| `null` | Your service is kept and receives `null` instead of the decorated service. Its constructor must accept `null`. Write the value without quotes (`decoration_on_invalid: null`): the string `'null'` is rejected. |
+
+See the [Symfony documentation](https://symfony.com/doc/6.4/service_container/service_decoration.html#control-the-behavior-when-the-decorated-service-does-not-exist) for details.
+
+##### Several modules decorating the same service
+
+Several modules can decorate the same service. Decorations are chained: each decorator receives the previous one as its decorated service, so every behavior is kept as long as each decorator calls the service it decorates.
+
+The `decoration_priority` option controls the order of the chain (default `0`). The decorator with the highest priority is applied first, closest to the original service. The decorator with the lowest priority is the one the rest of the code receives. With the same priority, the decorator registered first is applied first. The registration order depends on the module loading order, so you should not rely on it.
+
+Services of an installed module are loaded even when the module is disabled, so its decorators stay in the chain until the module is uninstalled.
+
+```yml
+  mymodule.my_decorator:
+    class: 'YourCompany\YourModule\YourService'
+    decorates: 'prestashop.core.some_service'
+    decoration_priority: 5
+    arguments: ['@mymodule.my_decorator.inner']
+```
+
+See the [Symfony documentation](https://symfony.com/doc/6.4/service_container/service_decoration.html#decoration-priority) for details.
+
 #### Finding the right service
 
 The Symfony command `php ./bin/console debug:container` will provide you with a list of all the registered services.
