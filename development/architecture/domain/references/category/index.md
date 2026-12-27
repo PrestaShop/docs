@@ -24,9 +24,6 @@ title: Category domain
 #### DeleteCategoryCommand {id="DeleteCategoryCommand"}
 
 {{%  include-md "content/9/development/architecture/domain/references/category/_partials/delete-category-command.md" %}}
-#### DeleteCategoryMenuThumbnailImageCommand {id="DeleteCategoryMenuThumbnailImageCommand"}
-
-{{%  include-md "content/9/development/architecture/domain/references/category/_partials/delete-category-menu-thumbnail-image-command.md" %}}
 #### EditCategoryCommand {id="EditCategoryCommand"}
 
 {{%  include-md "content/9/development/architecture/domain/references/category/_partials/edit-category-command.md" %}}

@@ -1,5 +1,7 @@
 ---
 title: Product domain
+aliases:
+  - /9/development/architecture/domain/references/specific-price
 ---
 
 ## Product domain
@@ -81,9 +83,6 @@ title: Product domain
 #### UpdateProductCommand {id="UpdateProductCommand"}
 
 {{%  include-md "content/9/development/architecture/domain/references/product/_partials/update-product-command.md" %}}
-#### UpdateProductStatusCommand {id="UpdateProductStatusCommand"}
-
-{{%  include-md "content/9/development/architecture/domain/references/product/_partials/update-product-status-command.md" %}}
 #### UpdateProductTypeCommand {id="UpdateProductTypeCommand"}
 
 {{%  include-md "content/9/development/architecture/domain/references/product/_partials/update-product-type-command.md" %}}
