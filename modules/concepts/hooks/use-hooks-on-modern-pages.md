@@ -10,16 +10,16 @@ You know you can already customize your PrestaShop store thanks to many hooks: t
 Starting from PrestaShop 1.7.3, you can access the modern Services Container into your modules and so on access powerful and customizable features available in Symfony:
 
 * [Twig](https://twig.symfony.com/), the most popular templating engine;
-* [Swiftmailer](https://swiftmailer.symfony.com/), a feature-rich mailer;
+* [Symfony Mailer](https://symfony.com/doc/6.4/mailer.html), to create and send emails;
 * [Doctrine ORM](https://www.doctrine-project.org/projects/orm.html) and [Doctrine DBAL](https://www.doctrine-project.org/projects/dbal.html) to manage your database;
-* [Filesystem](https://symfony.com/doc/4.4/components/filesystem.html) and [Finder](https://symfony.com/doc/4.4/components/finder.html) libraries to manage all filesystem operations;
+* [Filesystem](https://symfony.com/doc/6.4/components/filesystem.html) and [Finder](https://symfony.com/doc/6.4/components/finder.html) libraries to manage all filesystem operations;
 * [Monolog](https://seldaek.github.io/monolog/) for every logging operations;
-* [Serializer](https://symfony.com/doc/4.4/components/serializer.html) library for whom who need to manipulate Json and Xml formats...
+* [Serializer](https://symfony.com/doc/6.4/components/serializer.html) library for whom who need to manipulate Json and Xml formats...
 
 Of course, you also have access to every service used by the Core of PrestaShop. This means that you can rely on all services defined in `PrestaShopBundle/config/` folder, except from the ones declared in `adapter` folder: they will be removed at some point.
 
 {{% notice tip %}}
-If you don't know what a service is, have a look at the Symfony documentation about the [service container](https://symfony.com/doc/4.4/service_container.html).
+If you don't know what a service is, have a look at the Symfony documentation about the [service container](https://symfony.com/doc/6.4/service_container.html).
 {{% /notice %}}
 
 ## Better modules on modern pages
@@ -101,38 +101,25 @@ use Doctrine\DBAL\Connection;
 
 class ProductRepository
 {
-    /**
-     * @var Connection the Database connection.
-     */
-    private $connection;
-
-    /**
-     * @var string the Database prefix.
-     */
-    private $databasePrefix;
-
-    public function __construct(Connection $connection, $databasePrefix)
-    {
-        $this->connection = $connection;
-        $this->databasePrefix = $databasePrefix;
+    public function __construct(
+        private readonly Connection $connection,
+        private readonly string $databasePrefix,
+    ) {
     }
 
     /**
-     * @param int $langId the lang id
-     * @return array the list of products
+     * @return array<int, array<string, mixed>> the list of products
      */
-    public function findAllbyLangId(int $langId)
+    public function findAllByLangId(int $langId): array
     {
-        $prefix = $this->databasePrefix;
-        $productTable = "${prefix}product";
-        $productLangTable = "${prefix}product_lang";
-
-        $query = "SELECT p.* FROM ${productTable} p LEFT JOIN ${productLangTable} pl ON (p.`id_product` = pl.`id_product`) WHERE pl.`id_lang` = :langId";
-        $statement = $this->connection->prepare($query);
-        $statement->bindValue('langId', $langId);
-        $statement->execute();
-
-        return $statement->fetchAll();
+        return $this->connection->createQueryBuilder()
+            ->select('p.*')
+            ->from($this->databasePrefix . 'product', 'p')
+            ->leftJoin('p', $this->databasePrefix . 'product_lang', 'pl', 'p.id_product = pl.id_product')
+            ->where('pl.id_lang = :langId')
+            ->setParameter('langId', $langId)
+            ->executeQuery()
+            ->fetchAllAssociative();
     }
 }
 ```
@@ -143,8 +130,7 @@ And declare your repository as a service:
 # modules/foo/config/services.yml
 
 services:
-    product_repository:
-        class: Foo\Repository\ProductRepository
+    Foo\Repository\ProductRepository:
         arguments: ['@doctrine.dbal.default_connection', '%database_prefix%']
         public: true
 ```
@@ -169,6 +155,8 @@ You can now use it in your module (and everywhere in PrestaShop modern pages!):
 <?php
 // foo.php
 
+use Foo\Repository\ProductRepository;
+
 /* ... */
 /**
  * Get the list of products for a specific lang.
@@ -176,7 +164,7 @@ You can now use it in your module (and everywhere in PrestaShop modern pages!):
 public function hookDisplayDashboardToolbarIcons($hookParams)
 {
     if ($this->isSymfonyContext() && $hookParams['route'] === 'admin_product_catalog') {
-        $products = $this->get('product_repository')->findAllByLangId(1);
+        $products = $this->get(ProductRepository::class)->findAllByLangId(1);
         dump($products);
     }
 }
@@ -191,22 +179,27 @@ In Product Catalog Page you should see the list of Products in debug toolbar in 
 Now we retrieve the product list from our module and that we are able to display the information into the back office,
 we could already create our XML file with raw PHP. Let's see how we can do it using the components provided by Symfony "out of box".
 
+The `serializer` and `filesystem` services are private: you cannot get them from the container, you must inject them in your own service. Create an exporter class:
+
 ```php
 <?php
-// foo.php
+// src/Export/ProductXmlExporter.php
+namespace Foo\Export;
 
-/* ... */
-/**
- * Creates an XML file with list of products in "upload" folder.
- *
- * @return bool Success of the installation
- */
-public function hookDisplayDashboardToolbarIcons($hookParams)
+use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\Serializer\SerializerInterface;
+
+class ProductXmlExporter
 {
-    if ($this->isSymfonyContext() && $hookParams['route'] === 'admin_product_catalog') {
-        $products = $this->get('product_repository')->findAllByLangId(1);
+    public function __construct(
+        private readonly SerializerInterface $serializer,
+        private readonly Filesystem $filesystem,
+    ) {
+    }
 
-        $productsXml = $this->get('serializer')->serialize(
+    public function export(array $products, string $filePath): void
+    {
+        $productsXml = $this->serializer->serialize(
             $products,
             'xml',
             [
@@ -214,34 +207,61 @@ public function hookDisplayDashboardToolbarIcons($hookParams)
                 'xml_format_output' => true,
             ]
         );
-        $this->get('filesystem')->dumpFile(_PS_UPLOAD_DIR_ . 'products.xml', $productsXml);
+        $this->filesystem->dumpFile($filePath, $productsXml);
     }
 }
 ```
 
-{{% notice info %}}
-Note: the `serializer` service is not enabled in PrestaShop 1.7.3 but will be enabled in 1.7.4. If you really want to enable it in 1.7.3, uncomment the following configuration line in your `services.yml` file of your Shop.
-{{% /notice %}}
-
+Declare it as a public service, with autowiring to inject its dependencies:
 
 ```yaml
-# app/config/services.yml
+# modules/foo/config/services.yml
+
 services:
+    # ...
 
-# Enables the serializer
+    Foo\Export\ProductXmlExporter:
+        autowire: true
+        public: true
+```
 
-framework:
-    serializer: { enable_annotations: true }
+Then call it from your hook:
+
+```php
+<?php
+// foo.php
+
+use Foo\Export\ProductXmlExporter;
+use Foo\Repository\ProductRepository;
+
+/* ... */
+/**
+ * Creates an XML file with list of products in "upload" folder.
+ */
+public function hookDisplayDashboardToolbarIcons($hookParams)
+{
+    if ($this->isSymfonyContext() && $hookParams['route'] === 'admin_product_catalog') {
+        $products = $this->get(ProductRepository::class)->findAllByLangId(1);
+
+        $this->get(ProductXmlExporter::class)->export($products, _PS_UPLOAD_DIR_ . 'products.xml');
+    }
+}
 ```
 
 #### Render the icon using Twig templating engine
 
 Now we have serialized our products, it's time to render an Icon link with the file to download!
 
-We could (of course) use Smarty to render a template, but it's a chance to discover Twig which is also available as a service. First, let's refactor and finalize our hook call:
+We could (of course) use Smarty to render a template, but it's a chance to discover Twig, which your module gets with `$this->getTwig()`. First, let's refactor and finalize our hook call:
 
 ```php
 <?php
+// foo.php
+
+use Foo\Export\ProductXmlExporter;
+use Foo\Repository\ProductRepository;
+
+/* ... */
 /**
  * Make products export in XML.
  *
@@ -250,19 +270,11 @@ We could (of course) use Smarty to render a template, but it's a chance to disco
 public function hookDisplayDashboardToolbarIcons($params)
 {
     if ($this->isSymfonyContext() && $params['route'] === 'admin_product_catalog') {
-        $products = $this->get('product_repository')->findAllByLangId(1);
+        $products = $this->get(ProductRepository::class)->findAllByLangId(1);
 
-        $productsXml = $this->get('serializer')->serialize(
-            $products,
-            'xml',
-            [
-                'xml_root_node_name' => 'products',
-                'xml_format_output' => true,
-            ]
-        );
-        $this->get('filesystem')->dumpFile(_PS_UPLOAD_DIR_ . 'products.xml', $productsXml);
+        $this->get(ProductXmlExporter::class)->export($products, _PS_UPLOAD_DIR_ . 'products.xml');
 
-        return $this->get('twig')->render('@Modules/Foo/views/download_link.twig', [
+        return $this->getTwig()->render('@Modules/foo/views/download_link.twig', [
             'filepath' => _PS_BASE_URL_ . '/upload/' . 'products.xml',
         ]);
     }
@@ -276,7 +288,7 @@ We have extracted business logic into specific functions.
 And now, the template:
 
 ```twig
-{# in Foo/views/download_link.twig #}
+{# in foo/views/download_link.twig #}
 <a id="desc-product-export" class="dropdown-item" href="{{ filepath }}" target="_blank">
     <i class="material-icons">cloud</i>{{ "Export XML"|trans({}, 'Module.Foo') }}
 </a>

@@ -64,44 +64,49 @@ services:
 
 The good news is that you have now completed the hardest part: all the remaining computation and database queries are handled by this component.
 The only thing left to do is provide the updates you want to apply to your list positions. We provide a default `PositionUpdateFactory`
-to help you build your update. In PrestaShop 9, it can be retrieved via `PositionUpdateFactoryInterface::class`.
+to help you build your update. In PrestaShop 9, inject it in your controller action with its `PositionUpdateFactoryInterface` interface,
+along with your `PositionDefinition` service:
 
 ```php
 <?php
-use PrestaShop\PrestaShop\Core\Grid\Position\PositionUpdateFactoryInterface;
-use PrestaShop\PrestaShop\Core\Grid\Position\PositionDefinition;
-use PrestaShop\PrestaShop\Core\Grid\Position\PositionUpdate;
 use PrestaShop\PrestaShop\Core\Grid\Position\Exception\PositionDataException;
+use PrestaShop\PrestaShop\Core\Grid\Position\PositionDefinition;
+use PrestaShop\PrestaShop\Core\Grid\Position\PositionUpdateFactoryInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 
-$positionsData = [
-    'positions' => [
-        [
-            'rowId' => 12,
-            'oldPosition' => 0,
-            'newPosition' => 1,
+public function updatePositionAction(
+    int $categoryId,
+    #[Autowire(service: 'prestashop.product.grid.position_definition')]
+    PositionDefinition $positionDefinition,
+    PositionUpdateFactoryInterface $positionUpdateFactory,
+): RedirectResponse {
+    $positionsData = [
+        'positions' => [
+            [
+                'rowId' => 12,
+                'oldPosition' => 0,
+                'newPosition' => 1,
+            ],
+            [
+                'rowId' => 15,
+                'oldPosition' => 5,
+                'newPosition' => 3,
+            ]
         ],
-        [
-            'rowId' => 15,
-            'oldPosition' => 5,
-            'newPosition' => 3,
-        ]
-    ],
-    'parentId' => $categoryId,
-];
+        'parentId' => $categoryId,
+    ];
 
-/** @var PositionDefinition $positionDefinition */
-$positionDefinition = $this->get('prestashop.product.grid.position_definition');
+    try {
+        $positionUpdate = $positionUpdateFactory->buildPositionUpdate($positionsData, $positionDefinition);
+    } catch (PositionDataException $e) {
+        // An exception is thrown if the input data doesn't respect the expected format
+        $this->addFlashErrors([$e->toArray()]);
 
-/** @var PositionUpdateFactoryInterface $positionUpdateFactory */
-$positionUpdateFactory = $this->get(PositionUpdateFactoryInterface::class);
+        return $this->redirectToRoute('your_listing_route');
+    }
 
-try {
-    /** @var PositionUpdate $positionUpdate */
-    $positionUpdate = $positionUpdateFactory->buildPositionUpdate($positionsData, $positionDefinition);
-} catch (PositionDataException $e) {
-    //An exception is thrown if the input data doesn't respect the expected format
-    $errors = [$e->toArray()];
-    $this->flashErrors($errors);
+    // ...
 }
 ```
 
@@ -129,28 +134,25 @@ If you need this component to match another input format you can instanciate you
 ## Update your positions
 
 Now that you built your `PositionUpdate` object all you need to do is perform the modification, to do this you can use
-the `GridPositionUpdater` service which id is `PrestaShop\PrestaShop\Core\Grid\Position\GridPositionUpdater`
+the `GridPositionUpdater` service, injected with its `GridPositionUpdaterInterface` interface:
 
 ```php
 <?php
-use PrestaShop\PrestaShop\Core\Grid\Position\PositionUpdate;
-use PrestaShop\PrestaShop\Core\Grid\Position\GridPositionUpdaterInterface;
 use PrestaShop\PrestaShop\Core\Grid\Position\Exception\PositionUpdateException;
+use PrestaShop\PrestaShop\Core\Grid\Position\GridPositionUpdaterInterface;
 
-/** @var PositionUpdate $positionUpdate */
-$positionUpdate = buildPositionUpdate();
-
-/** @var GridPositionUpdaterInterface $updater */
-$updater = $this->get(GridPositionUpdaterInterface::class);
+// $updater is an argument of your action: GridPositionUpdaterInterface $updater
 try {
     $updater->update($positionUpdate);
-    $this->clearModuleCache();
-    $this->addFlash('success', $this->trans('Successful update.', 'Admin.Notifications.Success'));
+    $this->addFlash('success', $this->trans('Successful update.', [], 'Admin.Notifications.Success'));
 } catch (PositionUpdateException $e) {
-    $errors = [$e->toArray()];
-    $this->flashErrors($errors);
+    $this->addFlashErrors([$e->toArray()]);
 }
 ```
+
+{{% notice tip %}}
+In a controller extending `PrestaShopAdminController`, the `updateGridPosition($positionDefinition, $positionsData)` method builds the `PositionUpdate` and applies it in one call.
+{{% /notice %}}
 
 ## Example
 
@@ -172,19 +174,16 @@ admin_link_block_update_positions:
 <?php
 namespace PrestaShop\Module\LinkList\Controller\Admin\Improve\Design;
 
-use PrestaShop\PrestaShop\Core\Grid\Position\Exception\PositionDataException;
-use PrestaShop\PrestaShop\Core\Grid\Position\Exception\PositionUpdateException;
-use PrestaShop\PrestaShop\Core\Grid\Position\GridPositionUpdaterInterface;
-use PrestaShop\PrestaShop\Core\Grid\Position\PositionUpdateFactory;
-use PrestaShop\PrestaShop\Core\Grid\Position\PositionDefinition;
-use PrestaShop\PrestaShop\Core\Grid\Position\PositionUpdate;
-use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
+use PrestaShop\Module\LinkList\Cache\LegacyLinkBlockCache;
+use PrestaShop\Module\LinkList\Repository\LinkBlockRepository;
+use PrestaShop\PrestaShop\Core\Context\ShopContext;
+use PrestaShop\PrestaShop\Core\Exception\DatabaseException;
+use PrestaShopBundle\Controller\Admin\PrestaShopAdminController;
 use PrestaShopBundle\Security\Attribute\AdminSecurity;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
 
-class LinkBlockController extends FrameworkBundleAdminController
+class LinkBlockController extends PrestaShopAdminController
 {
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_homepage')]
     public function updatePositionsAction(

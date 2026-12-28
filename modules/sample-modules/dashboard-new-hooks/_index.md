@@ -50,7 +50,7 @@ public function install(): bool
 
 public function hookDisplayAdminDashboardZoneOne(array $params): string
 {
-    return $this->get('twig')->render('@Modules/mymodule/views/templates/admin/zone_one.html.twig', [
+    return $this->getTwig()->render('@Modules/mymodule/views/templates/admin/zone_one.html.twig', [
         'dateFrom' => $params['date_from'] ?? null,
         'dateTo' => $params['date_to'] ?? null,
     ]);
@@ -92,7 +92,7 @@ public function install(): bool
 // Called only on the migrated page
 public function hookDisplayAdminDashboardZoneOne(array $params): string
 {
-    return $this->get('twig')->render('@Modules/mymodule/views/templates/admin/zone_one.html.twig', $params);
+    return $this->getTwig()->render('@Modules/mymodule/views/templates/admin/zone_one.html.twig', $params);
 }
 
 // Called only on the legacy page

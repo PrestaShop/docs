@@ -75,7 +75,7 @@ Let's look at the arguments one by one:
 
     This is used to dispatch hooks related to the form. You can also keep this value by default.
 
-- `'@prestashop.adapter.administration.form_provider'`
+- `'@prestashop.adapter.administration.general.form_provider'`
 
     Here you need to specify your form's Data Provider.
 
@@ -94,26 +94,36 @@ Let's look at the arguments one by one:
 
 In modern pages, Controllers have or should have only one responsibility: handle the User request and return a response. This is why in modern pages, controllers should be as thin as possible and rely on specific classes (services) to manage the data. As always, check out the existing implementations, like in the [PerformanceController](https://github.com/PrestaShop/PrestaShop/blob/9.2.x/src/PrestaShopBundle/Controller/Admin/Configure/AdvancedParameters/PerformanceController.php).
 
-This is how we manage a form submit inside a Controller:
+This is how we manage a form submit inside a Controller extending `PrestaShopAdminController`, here for the Smarty form of the Performance page. The form handler is injected in the action:
 
 ```php
 <?php
-$form = $this->get('prestashop.adapter.performance.form_handler')->getForm();
-$form->handleRequest($request);
+use PrestaShop\PrestaShop\Core\Form\FormHandlerInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Request;
 
-if ($form->isSubmitted()) {
-    $data = $form->getData();
-    $saveErrors = $this->get('prestashop.adapter.performance.form_handler')->save($data);
+public function processSmartyFormAction(
+    Request $request,
+    #[Autowire(service: 'prestashop.adapter.performance.smarty.form_handler')]
+    FormHandlerInterface $smartyFormHandler,
+): RedirectResponse {
+    $form = $smartyFormHandler->getForm();
+    $form->handleRequest($request);
 
-    if (0 === count($saveErrors)) {
-        $this->addFlash('success', $this->trans('Successful update.', 'Admin.Notifications.Success'));
-        return $this->redirectToRoute('admin_performance');
+    if ($form->isSubmitted()) {
+        $data = $form->getData();
+        $saveErrors = $smartyFormHandler->save($data);
+
+        if (0 === count($saveErrors)) {
+            $this->addFlash('success', $this->trans('Update successful', [], 'Admin.Notifications.Success'));
+        } else {
+            $this->addFlashErrors($saveErrors);
+        }
     }
 
-    $this->flashErrors($saveErrors);
+    return $this->redirectToRoute('admin_performance');
 }
-
-return $this->redirectToRoute('admin_performance');
 ```
 
 So, there are basically three steps:

@@ -563,10 +563,7 @@ public function hookDisplayAdminProductsExtra(array $params): string
     $productId = $params['id_product'];
     $customProduct = new CustomProduct($productId);
 
-    /** @var EngineInterface $twig */
-    $twig = $this->get('twig');
-
-    return $twig->render('@Modules/demoproductform/views/templates/admin/extra_module.html.twig', [
+    return $this->getTwig()->render('@Modules/demoproductform/views/templates/admin/extra_module.html.twig', [
         'customProduct' => $customProduct,
     ]);
 }
