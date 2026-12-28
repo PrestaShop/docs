@@ -545,8 +545,7 @@ Render a twig template method:
      */
     private function render(string $template, array $params = []): string
     {
-        /** @var Twig_Environment $twig */
-        $twig = $this->get('twig');
+        $twig = $this->getTwig();
 
         return $twig->render($template, $params);
     }
@@ -690,8 +689,7 @@ class DemoViewOrderHooks extends Module
      */
     private function render(string $template, array $params = []): string
     {
-        /** @var Twig_Environment $twig */
-        $twig = $this->get('twig');
+        $twig = $this->getTwig();
 
         return $twig->render($template, $params);
     }
