@@ -28,7 +28,7 @@ Terms like "layouts", "templates" and "themes" can be confusing, so let's clarif
 
     They can use logic statements, translate wordings, extend other base layouts or include components. They are the basic files that make up your **Mail theme**.
 
-* **Templates** are static, translated files (html or txt) that will be **generated** by `MailThemeGenerator` from **Layouts** of a given **Mail theme** in a given language.
+* **Templates** are static, translated files (html or txt) that will be **generated** by `MailTemplateGenerator` from **Layouts** of a given **Mail theme** in a given language.
 
     They contain no logic and are translated for **ONE** language. These are the files used by the `Mail` class when you send a mail and are located in the `mails/` directory, grouped by language (`mails/en/`, `mails/fr/`, ...).
 
@@ -114,7 +114,7 @@ Of course, PrestaShop provides concrete implementations which you are encouraged
 The templates from layouts generation workflow is a bit complex, here are the main components:
 
 * **GenerateThemeMailTemplatesCommand** describes the generation settings (eg. which theme are we generating and in which language).
-* **GenerateThemeMailTemplatesCommandHandler** is the command bus handler in charge of executing the generation using the configured `MailTemplateGenerator`.
+* **GenerateThemeMailTemplatesHandler** is the command bus handler in charge of executing the generation using the configured `MailTemplateGenerator`.
 * **FolderThemeCatalog** provides a `ThemeCollection`, which is built by scanning mail themes in folders.
 * **MailTemplateGenerator** drives the generation of a `ThemeInterface` for the requested `LanguageInterface`.
 * **MailTemplateTwigRenderer** actually renders the layout using the Twig renderer, and post-processes the result by applying any existing `TransformationInterface`.
@@ -181,8 +181,8 @@ One of the main advantages of email generation is the possibility to use transla
 
 So now that you know how the generation process works, you might wonder **when** exactly does it happen? There are a few cases when generation is **automatic**:
 
-* In `Language` class and more particularly during the calls to `Language::downloadAndInstallLanguagePack`, `Language::installLanguagePack` and of course `Language::installEmailsLanguagePack` which is now **deprecated**
-* In `PrestaShopBundle\Install\Upgrade::run` when languages are updated
+* In the `Language` class, when a language pack is installed or updated: `Language::downloadAndInstallLanguagePack`, `Language::installLanguagePack`, `Language::installFirstLanguagePack` and `Language::updateLanguagePack`. Only the installation overwrites existing templates.
+* In the Update Assistant module, when it updates the languages during an upgrade, if its **Regenerate email templates** option is enabled (see [Update from the back office]({{< relref "/9/basics/keeping-up-to-date/update/update-from-the-back-office" >}}))
 
 ### Manual generation
 
