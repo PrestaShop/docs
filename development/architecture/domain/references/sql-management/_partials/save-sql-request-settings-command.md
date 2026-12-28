@@ -3,6 +3,6 @@ _Class SaveSqlManagerSettingsCommand saves default file encoding settings for Sq
 
 | Command details            |    |
 | -------------------------- | -- |
-| **Constructor parameters** | <ul> <li>`$string $fileEncoding`</li> </ul> |
+| **Constructor parameters** | <ul> <li>`$string $fileEncoding`</li>  <li>`$string $fileSeparator`</li> </ul> |
 | **Handler class**          | `PrestaShop\PrestaShop\Core\Domain\SqlManagement\CommandHandler\SaveSqlRequestSettingsHandler`  <p> Implements: </p> <ul>  <li>`PrestaShop\PrestaShop\Core\Domain\SqlManagement\CommandHandler\SaveSqlRequestSettingsHandlerInterface`</li>  |
 | **Return type** |  `void`  |
