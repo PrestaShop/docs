@@ -26,7 +26,7 @@ Content from this documentation is licensed under the [Creative Commons Attribut
 
 ## Maintaining Hook list referential
 
-A complete referential of hook and informations on each hook is located in `modules/concepts/hooks/list-of-hooks/`. 
+A complete referential of hook and information on each hook is located in `modules/concepts/hooks/list-of-hooks/`. 
 
 This referential can be generated with a script, crawling all: 
 
