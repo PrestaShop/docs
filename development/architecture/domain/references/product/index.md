@@ -167,72 +167,100 @@ aliases:
 #### GetProductAttributeGroups {id="GetProductAttributeGroups"}
 
 {{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-product-attribute-groups.md" %}}
+
 #### GetCombinationForEditing {id="GetCombinationForEditing"}
 
 {{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-combination-for-editing.md" %}}
-#### GetCombinationSuppliers {id="GetCombinationSuppliers"}
 
-{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-combination-suppliers.md" %}}
-#### GetEditableCombinationsList {id="GetEditableCombinationsList"}
-
-{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-editable-combinations-list.md" %}}
-#### SearchCombinationsForAssociation {id="SearchCombinationsForAssociation"}
-
-{{%  include-md "content/9/development/architecture/domain/references/product/_partials/search-combinations-for-association.md" %}}
-#### GetProductCustomizationFields {id="GetProductCustomizationFields"}
-
-{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-product-customization-fields.md" %}}
-#### GetProductFeatureValues {id="GetProductFeatureValues"}
-
-{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-product-feature-values.md" %}}
-#### GetProductImage {id="GetProductImage"}
-
-{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-product-image.md" %}}
-#### GetProductImages {id="GetProductImages"}
-
-{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-product-images.md" %}}
-#### GetShopProductImages {id="GetShopProductImages"}
-
-{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-shop-product-images.md" %}}
-#### GetPackedProducts {id="GetPackedProducts"}
-
-{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-packed-products.md" %}}
-#### GetProductForEditing {id="GetProductForEditing"}
-
-{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-product-for-editing.md" %}}
-#### GetProductIsEnabled {id="GetProductIsEnabled"}
-
-{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-product-is-enabled.md" %}}
-#### GetProductSupplierOptions {id="GetProductSupplierOptions"}
-
-{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-product-supplier-options.md" %}}
-#### GetRelatedProducts {id="GetRelatedProducts"}
-
-{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-related-products.md" %}}
-#### SearchProductsForAssociation {id="SearchProductsForAssociation"}
-
-{{%  include-md "content/9/development/architecture/domain/references/product/_partials/search-products-for-association.md" %}}
-#### SearchProducts {id="SearchProducts"}
-
-{{%  include-md "content/9/development/architecture/domain/references/product/_partials/search-products.md" %}}
-#### GetSpecificPriceForEditing {id="GetSpecificPriceForEditing"}
-
-{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-specific-price-for-editing.md" %}}
-#### GetSpecificPriceList {id="GetSpecificPriceList"}
-
-{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-specific-price-list.md" %}}
-#### GetCombinationStockMovements {id="GetCombinationStockMovements"}
-
-{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-combination-stock-movements.md" %}}
-#### GetProductStockMovements {id="GetProductStockMovements"}
-
-{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-product-stock-movements.md" %}}
-#### GetAssociatedSuppliers {id="GetAssociatedSuppliers"}
-
-{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-associated-suppliers.md" %}}
 #### GetCombinationIds {id="GetCombinationIds"}
 
 {{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-combination-ids.md" %}}
+
+#### GetCombinationSuppliers {id="GetCombinationSuppliers"}
+
+{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-combination-suppliers.md" %}}
+
+#### GetEditableCombinationsList {id="GetEditableCombinationsList"}
+
+{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-editable-combinations-list.md" %}}
+
+#### SearchCombinationsForAssociation {id="SearchCombinationsForAssociation"}
+
+{{%  include-md "content/9/development/architecture/domain/references/product/_partials/search-combinations-for-association.md" %}}
+
 #### SearchProductCombinations {id="SearchProductCombinations"}
 
 {{%  include-md "content/9/development/architecture/domain/references/product/_partials/search-product-combinations.md" %}}
+
+#### GetProductCustomizationFields {id="GetProductCustomizationFields"}
+
+{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-product-customization-fields.md" %}}
+
+#### GetProductFeatureValues {id="GetProductFeatureValues"}
+
+{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-product-feature-values.md" %}}
+
+#### GetProductImage {id="GetProductImage"}
+
+{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-product-image.md" %}}
+
+#### GetProductImages {id="GetProductImages"}
+
+{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-product-images.md" %}}
+
+#### GetShopProductImages {id="GetShopProductImages"}
+
+{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-shop-product-images.md" %}}
+
+#### GetPackedProducts {id="GetPackedProducts"}
+
+{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-packed-products.md" %}}
+
+#### GetProductForEditing {id="GetProductForEditing"}
+
+{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-product-for-editing.md" %}}
+
+#### GetProductIsEnabled {id="GetProductIsEnabled"}
+
+{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-product-is-enabled.md" %}}
+
+#### GetRelatedProducts {id="GetRelatedProducts"}
+
+{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-related-products.md" %}}
+
+#### SearchProducts {id="SearchProducts"}
+
+{{%  include-md "content/9/development/architecture/domain/references/product/_partials/search-products.md" %}}
+
+#### SearchProductsForAssociation {id="SearchProductsForAssociation"}
+
+{{%  include-md "content/9/development/architecture/domain/references/product/_partials/search-products-for-association.md" %}}
+
+#### SearchProductsForFreeGift {id="SearchProductsForFreeGift"}
+{{< minver v="9.2.0" title="true" >}}
+
+{{%  include-md "content/9/development/architecture/domain/references/product/_partials/search-products-for-free-gift.md" %}}
+
+#### GetSpecificPriceForEditing {id="GetSpecificPriceForEditing"}
+
+{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-specific-price-for-editing.md" %}}
+
+#### GetSpecificPriceList {id="GetSpecificPriceList"}
+
+{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-specific-price-list.md" %}}
+
+#### GetCombinationStockMovements {id="GetCombinationStockMovements"}
+
+{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-combination-stock-movements.md" %}}
+
+#### GetProductStockMovements {id="GetProductStockMovements"}
+
+{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-product-stock-movements.md" %}}
+
+#### GetAssociatedSuppliers {id="GetAssociatedSuppliers"}
+
+{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-associated-suppliers.md" %}}
+
+#### GetProductSupplierOptions {id="GetProductSupplierOptions"}
+
+{{%  include-md "content/9/development/architecture/domain/references/product/_partials/get-product-supplier-options.md" %}}
