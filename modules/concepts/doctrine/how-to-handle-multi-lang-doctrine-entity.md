@@ -406,12 +406,13 @@ We will here display a more basic usage of Doctrine entity manager to create a t
 use PrestaShop\Module\DemoDoctrine\Entity\Quote;
 use PrestaShop\Module\DemoDoctrine\Entity\QuoteLang;
 use PrestaShopBundle\Entity\Lang;
+use PrestaShopBundle\Entity\Repository\LangRepository;
 
 // Getting the container depends if you are in a module or a controller but the rest of the code remains the same
 $container = $this->getContainer();
 
 // Get all languages vie the Lang repository
-$langRepository = $container->get('prestashop.core.admin.lang.repository');
+$langRepository = $container->get(LangRepository::class);
 $languages = $langRepository->findAll();
 
 // The entity manager will allow us to persist the Doctrine entities
