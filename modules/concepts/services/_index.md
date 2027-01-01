@@ -206,34 +206,37 @@ As you can read it from the [Symfony documentation](https://symfony.com/doc/6.4/
 
 When you choose to override a service, this means that you _replace the service by another one_. The previous service is not usable anymore. Every other part of the code where this service is used will use the new version.
 
-To do it: you declare your new service using the old service name. So if you want to override the service `prestashop.core.b2b.b2b_feature` with your own implementation, you can write for example in `config/services.yml`:
+To do it: you declare your new service using the old service name. So if you want to override the service `PrestaShop\PrestaShop\Core\Grid\Presenter\GridPresenter` with your own implementation, you can write for example in `config/services.yml`:
 
 ```yml
-  prestashop.core.b2b.b2b_feature:
+  'PrestaShop\PrestaShop\Core\Grid\Presenter\GridPresenter':
     class: 'YourCompany\YourModule\YourService'
 ```
 
-That's done. The service registered under the name `prestashop.core.b2b.b2b_feature` is now your service. The previous `prestashop.core.b2b.b2b_feature` is gone.
+That's done. The service registered under the name `PrestaShop\PrestaShop\Core\Grid\Presenter\GridPresenter` is now your service. The previous `PrestaShop\PrestaShop\Core\Grid\Presenter\GridPresenter` is gone.
 
 #### Decorate the service
 
 When you choose to decorate a service, this means that you _make everybody use your service but you keep the old service available_. The previous service has been given a new name and can still be used. Every other part of the code where this service was used will use the new version.
 
-To do it: you declare your new service using the 'decorates' keyword. So if you want to decorates the service `prestashop.core.b2b.b2b_feature` with my own implementation, you can write for example in `config/services.yml`:
+To do it: you declare your new service using the 'decorates' keyword. So if you want to decorates the service `PrestaShop\PrestaShop\Core\Grid\Presenter\GridPresenter` with my own implementation, you can write for example in `config/services.yml`:
 
 ```yml
- mymodule.my_own_b2b_feature_service:
+  mymodule.my_own_grid_presenter:
     class: 'YourCompany\YourModule\YourService'
-    decorates: 'prestashop.core.b2b.b2b_feature'
+    decorates: 'PrestaShop\PrestaShop\Core\Grid\Presenter\GridPresenter'
+    arguments: ['@mymodule.my_own_grid_presenter.inner']
 ```
 
-That's done. The service registered under the name `mymodule.my_own_b2b_feature_service` is now your service. The previous `prestashop.core.b2b.b2b_feature` implementation is still available under the name `mymodule.my_own_b2b_feature_service.inner`.
+The services that use the grid presenter expect `PrestaShop\PrestaShop\Core\Grid\Presenter\GridPresenterInterface`, so your class must implement this interface.
+
+That's done. The service registered under the name `mymodule.my_own_grid_presenter` is now your service. The previous `PrestaShop\PrestaShop\Core\Grid\Presenter\GridPresenter` implementation is still available under the name `mymodule.my_own_grid_presenter.inner`.
 
 This means that in your container you can access 3 services now:
 
-- `mymodule.my_own_b2b_feature_service` your service
-- `prestashop.core.b2b.b2b_feature` is now an alias for `mymodule.my_own_b2b_feature_service` (see [service aliases](https://symfony.com/doc/6.4/service_container/alias_private.html)) so the other services which rely on it now use your implementation
-- `mymodule.my_own_b2b_feature_service.inner` is the previous implementation, still available
+- `mymodule.my_own_grid_presenter` your service
+- `PrestaShop\PrestaShop\Core\Grid\Presenter\GridPresenter` is now an alias for `mymodule.my_own_grid_presenter` (see [service aliases](https://symfony.com/doc/6.4/service_container/alias_private.html)) so the other services which rely on it now use your implementation
+- `mymodule.my_own_grid_presenter.inner` is the previous implementation, still available
 
 The decoration strategy can be very useful if:
 
