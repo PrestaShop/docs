@@ -413,7 +413,7 @@ The `<admin-dir>` argument is mandatory and is used to target the correct resour
 The `--from-config-file=CONFIG-FILE-PATH` option is used to check prerequisites based on information provided in the configuration file. You must specify the location (`--from-config-file=.../folder1/configfile`) of this `CONFIG-FILE-PATH` file.
 
 The `--zip=ZIP` and `--xml=XML` options allow you to specify a `.zip` file and an `.xml` file to be used to check prerequisites from the “local” source. The “local” update, which displays customized updates detected in your `/your-admin-directory/autoupgrade/download` folder on your server.
-You can download the desired `.zip` and `.xml` files from the [Releases section of PrestaShop’s GitHub repository][prestashop-releases].
+To prepare these files, see [Update from a local archive]({{< relref "#update-from-a-local-archive" >}}).
 
 By default, if no option is set, the prerequisites will be checked from the “online_recommended” source. The official “online_recommended” update for your store, detected by PrestaShop APIs (major, minor or patch versions). This update corresponds to the most recent and stable version of PrestaShop compatible with the current store installation.
 
@@ -472,7 +472,7 @@ The `<admin-dir>` argument is mandatory and is used to target the correct resour
 The `--from-config-file=CONFIG-FILE-PATH` option is used to check prerequisites based on information provided in the configuration file. You must specify the location (`--from-config-file=.../folder1/configfile`) of this `CONFIG-FILE-PATH` file.
 
 The `--zip=ZIP` and `--xml=XML` options allow you to specify a `.zip` file and an `.xml` file to be used to check prerequisites from the “local” source. The “local” update, which displays customized updates detected in your `/your-admin-directory/autoupgrade/download` folder on your server.
-You can download the desired `.zip` and `.xml` files from the [Releases section of PrestaShop’s GitHub repository][prestashop-releases].
+To prepare these files, see [Update from a local archive]({{< relref "#update-from-a-local-archive" >}}).
 
 By default, if no option is set, the prerequisites will be checked from the “online_recommended” source. The official “online_recommended” update for your store, detected by PrestaShop APIs (major, minor or patch versions). This update corresponds to the most recent and stable version of PrestaShop compatible with the current store installation.
 
@@ -566,5 +566,83 @@ Store deactivated. Extracting files...
 ...
 Store updated to 9.0.0. Congratulations! You can now reactivate your store.
 ```
+
+## Update from a local archive
+
+The `local` channel updates your store with archive files that you provide, instead of the files downloaded by the Update Assistant.
+You can use it when the target version is not available on the online channels, for example a version that is not released yet.
+
+### Required files
+
+You need two files for the same version of PrestaShop:
+
+- A `.zip` archive in the format of a PrestaShop release. It must contain a `prestashop.zip` file at its root, and this inner archive must contain `install/install_version.php`. The Update Assistant reads the target version from the `_PS_INSTALL_VERSION_` constant of this file. A `.zip` file of the source code, without the inner `prestashop.zip`, is rejected.
+- An `.xml` checksum file. The Update Assistant reads the version from the `version` attribute of its `<ps_root_dir>` element. It must be the same version as in the `.zip` archive.
+
+The version must only contain digits and dots, for example `9.3.0`. A version with a suffix, such as `9.3.0-beta.1`, is not detected and the `.zip` archive is rejected.
+
+For a released version, the online channels of the Update Assistant download these files from the PrestaShop distribution API: `https://api.prestashop-project.org/prestashop` lists the `zip_download_url`, `xml_download_url` and `zip_md5` of each version. The [releases of PrestaShop 9 on GitHub][prestashop-releases] do not include these files.
+
+To build them for a version that is not released yet, run the release script from a clone of the PrestaShop repository:
+
+```bash
+php tools/build/CreateRelease.php --version=9.3.0
+```
+
+The script writes `prestashop_9.3.0.zip` and `prestashop_9.3.0.xml` in `tools/build/releases/prestashop_9.3.0/` by default. You must not use the `--no-zip` or `--no-installer` options: with `--no-zip`, the script does not create the `.zip` archive, and with `--no-installer`, the archive does not contain the inner `prestashop.zip` file, so the Update Assistant cannot read its version.
+
+### Where to put the files
+
+Copy both files to the `autoupgrade/download` folder of your admin directory, for example `admin123/autoupgrade/download/`.
+
+The `--zip` and `--xml` options take the names of the files in this folder, not paths. When you set them, the channel is `local`, so the `--channel=local` option is optional.
+
+The `update:check-new-version` command lists the files of this folder in the `local` channel, when their version is higher than the version of your store. Every `.zip` file of this folder must be a valid release archive: a `.zip` file without a detectable version makes the `update:check-new-version` command fail.
+
+### Run the update
+
+1. Create a backup with the `backup:create` command. The `update:start` command does not create a backup. See [Backup and Restore commands]({{< relref "#backup-and-restore-commands" >}}).
+2. Check that the files are detected:
+
+    ```bash
+    php modules/autoupgrade/bin/console update:check-new-version admin123
+    ```
+
+3. Check the requirements for this archive:
+
+    ```bash
+    php modules/autoupgrade/bin/console update:check-requirements admin123 --zip=prestashop_9.3.0.zip --xml=prestashop_9.3.0.xml
+    ```
+
+4. Run the update:
+
+    ```bash
+    php modules/autoupgrade/bin/console update:start admin123 --zip=prestashop_9.3.0.zip --xml=prestashop_9.3.0.xml
+    ```
+
+Example of `update:start` command execution with a local archive (output shortened):
+
+```text
+$ php modules/autoupgrade/bin/console update:start admin123 --zip=prestashop_9.2.2.zip --xml=prestashop_9.2.2.xml
+INFO - Update process will use archive.
+INFO - Configuration successfully updated.
+INFO - Starting update...
+INFO - Destination version: 9.2.2
+INFO - Store deactivated. Extracting files...
+INFO - File extraction complete. Now updating files...
+...
+INFO - All modules have been updated.
+INFO - The database has been cleaned.
+INFO - Shop updated to 9.2.2, but some warnings have been found.
+```
+
+### Errors
+
+| Message | Cause |
+|---|---|
+| `Both 'xml' and 'zip' files attributes must be provided to use the local channel.` | Only one of the `--zip` and `--xml` options is set. |
+| `File ... does not exist. Unable to select that channel.` | The file is not in the `autoupgrade/download` folder, or the option contains a path instead of a file name. |
+| `We couldn't find a PrestaShop version in the .zip file that was uploaded in your local archive. Please try again.` | The `.zip` archive does not contain `prestashop.zip`, or its version contains other characters than digits and dots. |
+| `The PrestaShop version in your archive doesn't match the one in XML file. Please fix this issue and try again.` | The `.zip` and `.xml` files are not for the same version. |
 
 [prestashop-releases]: https://github.com/PrestaShop/PrestaShop/releases
