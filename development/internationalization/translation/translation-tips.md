@@ -87,6 +87,20 @@ In Twig files, you can use `trans_default_domain` to set up your default domain.
 {{ 'Something else'|trans }}
 ```
 
+#### Form labels and help texts
+
+PrestaShop Back Office form themes (`prestashop_ui_kit.html.twig`, `bootstrap_4_layout.html.twig`, and `form_div_layout.html.twig`) render field `label` and `help` options verbatim without passing them through Symfony's Twig `|trans` filter. Setting Symfony's `translation_domain` option alone does **not** translate `label` or `help` in Back Office forms.
+
+Translate `label` and `help` explicitly in PHP when configuring the form type, either by extending `TranslatorAwareType` (`$this->trans(...)`) or by injecting `Symfony\Contracts\Translation\TranslatorInterface`:
+
+```php
+<?php
+$builder->add('my_field', TextType::class, [
+    'label' => $this->trans('My field', 'Admin.Global'),
+    'help' => $this->trans('Field helper text', 'Admin.Global'),
+]);
+```
+
 #### Form ChoiceTypes
 
 When creating Symfony `ChoiceType` form fields:
@@ -140,4 +154,3 @@ You can declare wordings as arrays as well. This obviously won't translate the w
     'parameters' => [],
 ];
 ```
-
